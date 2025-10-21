@@ -25,28 +25,36 @@ This repository contains all data and analysis code for the experimental study e
 ```
 MRB_Coral_Amount_Analysis/
 ├── data/                          # Raw data files
-│   ├── cafi/                      # CAFI abundance data
-│   ├── coral_growth/              # Photogrammetry measurements
-│   ├── coral_physiology/          # Tissue trait data
-│   └── metadata/                  # Data dictionaries and README files
+│   └── MRB Amount/                # All experimental data
 ├── scripts/                       # Analysis R scripts (numbered in order)
-│   ├── 01_taxonomic_coverage.R    # Taxonomic resolution
-│   ├── 02_abundance_analysis.R    # CAFI abundance patterns
-│   ├── 03_diversity_analysis.R    # Alpha/beta diversity, NMDS
-│   ├── 04_coral_growth.R          # Coral growth analysis
-│   ├── 05_coral_physiology.R      # Physiological traits
-│   ├── 06_cafi_coral_integration.R # Community-performance links
-│   ├── 07_community_ordination.R  # CAFI-condition PCA/RDA
-│   ├── 08_null_models.R           # Co-occurrence analysis
-│   ├── 09_SLOSS.R                 # Single Large vs Several Small
-│   └── 10_publication_figures.R   # Final manuscript figures
+│   ├── 1.libraries.R              # Package loading
+│   ├── 2.taxonomic-coverage.R     # Taxonomic resolution
+│   ├── 3a.abundance.R             # CAFI abundance patterns
+│   ├── 4d.diversity.R             # Alpha/beta diversity, NMDS
+│   ├── 5.fishes.R                 # Fish-specific analyses
+│   ├── 6a.Coral.R                 # Coral growth analysis
+│   ├── 7b.coral-caffi.R           # CAFI-coral integration
+│   ├── 8.null-models.R            # Co-occurrence analysis
+│   ├── 9.coral-physio.R           # Physiological traits
+│   ├── 9coral-cafi-condition.R    # CAFI-condition PCA/RDA
+│   ├── 11.nmds_permanova_cafi.R   # NMDS and PERMANOVA
+│   ├── 12.SLOSS.R                 # Single Large vs Several Small
+│   ├── generate_publication_figures.R # Final manuscript figures
+│   └── run_all_analyses.R         # Master script to run all
 ├── output/
-│   ├── figures/                   # Generated figures
-│   └── tables/                    # Statistical results
+│   ├── figures/                   # Manuscript figures ONLY
+│   └── tables/                    # Manuscript tables ONLY
+├── archive/                       # Non-manuscript outputs (see archive/README.md)
+│   ├── exploratory_figures/       # Preliminary visualizations
+│   ├── exploratory_tables/        # Intermediate summaries
+│   ├── intermediate_outputs/      # Saved objects and models
+│   └── sensitivity_analyses/      # Alternative model formulations
 ├── docs/
-│   ├── methods/                   # Detailed methods
-│   └── supplements/               # Supplementary materials
+│   ├── DATA_DICTIONARY.md         # Variable descriptions
+│   └── ANALYSIS_WORKFLOW.md       # Step-by-step pipeline
 ├── README.md                      # This file
+├── SETUP.md                       # Installation instructions
+├── CONTRIBUTING.md                # Contribution guidelines
 ├── LICENSE                        # MIT License
 └── .gitignore                     # Git ignore rules
 
@@ -111,57 +119,77 @@ source("scripts/run_all_analyses.R")
 
 ## Analysis Pipeline
 
-### 1. Taxonomic Coverage (`01_taxonomic_coverage.R`)
+### 1. Libraries (`1.libraries.R`)
+- Load all required R packages
+- Set global plotting themes
+
+### 2. Taxonomic Coverage (`2.taxonomic-coverage.R`)
 - Taxonomic resolution by group
 - Species accumulation curves
 
-### 2. Abundance Patterns (`02_abundance_analysis.R`)
+### 3. Abundance Patterns (`3a.abundance.R`)
 - Total CAFI abundance vs coral number
 - Field-of-Dreams vs Propagule Redirection tests
 - Species-specific scaling patterns
 - Bootstrap null models (10,000 iterations)
+- **Generates:** Figure 1, Figure 2
 
-### 3. Diversity Analysis (`03_diversity_analysis.R`)
+### 4. Diversity Analysis (`4d.diversity.R`)
 - Alpha diversity (richness, Shannon)
 - Rarefied richness
 - Beta diversity (Bray-Curtis, Gower)
 - NMDS ordination
 - PERMANOVA tests
+- **Generates:** Figure 3
 
-### 4. Coral Growth (`04_coral_growth.R`)
+### 5. Fish-Specific Analyses (`5.fishes.R`)
+- Damselfish abundance patterns
+- Fish community structure
+
+### 6. Coral Growth (`6a.Coral.R`)
 - Size-corrected volume growth
 - Mixed-effects models (reef as random effect)
 - Treatment comparisons (1 vs 3 vs 6 colonies)
 
-### 5. Coral Physiology (`05_coral_physiology.R`)
-- Tissue trait analysis
-- PCA of physiological metrics
-- Treatment effects on coral condition
-
-### 6. CAFI-Coral Integration (`06_cafi_coral_integration.R`)
+### 7. CAFI-Coral Integration (`7b.coral-caffi.R`)
 - Species-level regressions with coral performance
 - Identification of beneficial/harmful taxa
 - Mixed-effects models
+- **Generates:** Table S2 (correlation heatmap)
 
-### 7. Community Ordination (`07_community_ordination.R`)
-- Community PCA (PC1_CAFI)
-- Condition PCA (PC1_Coral)
-- RDA: Condition ~ Community PCoA axes
-- Species loadings interpretation
-
-### 8. Null Models (`08_null_models.R`)
+### 8. Null Models (`8.null-models.R`)
 - Co-occurrence analysis
 - Species association networks
 
-### 9. SLOSS Analysis (`09_SLOSS.R`)
+### 9. Coral Physiology (`9.coral-physio.R`)
+- Tissue trait analysis
+- PCA of physiological metrics
+- Treatment effects on coral condition
+- **Generates:** Figure 4, Figure S1, Table S1
+
+### 10. Community-Condition Integration (`9coral-cafi-condition.R`)
+- Community PCA (PC1_CAFI)
+- Condition PCA (PC1_Coral)
+- Mixed-effects model: PC1_Coral ~ PC1_CAFI
+- Species loadings interpretation
+- **Generates:** Figure 5, Figure 6
+
+### 11. NMDS and PERMANOVA (`11.nmds_permanova_cafi.R`)
+- Multiple distance metrics
+- PERMANOVA tests
+- Bootstrap confidence intervals
+
+### 12. SLOSS Analysis (`12.SLOSS.R`)
 - Single Large vs Several Small comparisons
-- Resampling approach (499 iterations)
+- Resampling approach (4,990 iterations)
 - Beta diversity partitioning
 
-### 10. Publication Figures (`10_publication_figures.R`)
-- Manuscript-ready figure panels
+### 13. Publication Figures (`generate_publication_figures.R`)
+- Final manuscript-ready figure panels
 - Combined multi-panel figures
 - Export to PDF/PNG
+
+**Note:** See [docs/ANALYSIS_WORKFLOW.md](docs/ANALYSIS_WORKFLOW.md) for detailed step-by-step instructions.
 
 ---
 
@@ -198,6 +226,22 @@ source("scripts/run_all_analyses.R")
 - **Resampling:** Non-parametric bootstrap (10,000 iterations)
 - **Significance threshold:** α = 0.05
 - **Multiple comparisons:** Not adjusted (exploratory analysis)
+
+---
+
+## Output Organization
+
+### Manuscript Outputs (`output/`)
+The `output/figures/` and `output/tables/` directories contain **only** figures and tables that appear in the final manuscript (main text + supplementary materials). This keeps the published outputs clean and easy to locate.
+
+### Archived Outputs (`archive/`)
+All exploratory analyses, diagnostic plots, intermediate outputs, and sensitivity analyses are stored in `archive/` with subdirectories:
+- `exploratory_figures/` - Preliminary visualizations and alternative ordinations
+- `exploratory_tables/` - Full model outputs and intermediate summaries
+- `intermediate_outputs/` - Saved R objects (.rds), session info, data cleaning logs
+- `sensitivity_analyses/` - Alternative transformations, thresholds, model formulations
+
+See [archive/README.md](archive/README.md) for detailed documentation of what should be archived vs. kept in main output directories.
 
 ---
 

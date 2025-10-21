@@ -5,15 +5,19 @@
 .Ruserdata
 *.Rproj
 
-# Output files
+# Main output files (manuscript only - everything else goes to archive/)
 output/*
 !output/.gitkeep
 !output/figures/.gitkeep
 !output/tables/.gitkeep
 
-# Large data files (if needed, use Git LFS)
+# Archive directory - track these to preserve analytical decisions
+# !archive/
+
+# Large R objects (archived separately)
 *.rds
 *.RDS
+!archive/**/*.rds
 
 # Temporary files
 *~
