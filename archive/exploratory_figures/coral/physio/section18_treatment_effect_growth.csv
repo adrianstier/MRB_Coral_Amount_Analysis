@@ -1,0 +1,5 @@
+term,Df,statistic,p.value,metric,source
+treatment,2,2.638433101638118,0.2673446709036283,log_final_volume,growth
+treatment,2,2.611585512279596,0.27095764654184235,growth_vol_b,growth
+treatment,2,3.23643374090304,0.19825189290314124,growth_sa,growth
+treatment,2,2.9044555770328295,0.23404829675872987,delta_volume_par_ANCOVA,growth

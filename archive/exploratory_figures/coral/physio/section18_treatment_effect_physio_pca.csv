@@ -1,0 +1,7 @@
+metric,model,anova,tidy,glance,term,Df,statistic,p.value,source
+protein_mg_cm2,,,,,treatment,2,3.0366698632721865,0.21907636054850943,physio/PCA
+carb_mg_cm2,,,,,treatment,2,10.047405678681745,0.006580116429550642,physio/PCA
+zoox_cells_cm2,,,,,treatment,2,1.6968500036022898,0.42808864010200587,physio/PCA
+afdw_mg_cm2,,,,,treatment,2,4.396049236911267,0.11102225320312809,physio/PCA
+PC1_physio_growth,,,,,treatment,2,8.12436373201337,0.017211425094362045,physio/PCA
+PC2_physio_growth,,,,,treatment,2,0.8591943263786868,0.6507711965209197,physio/PCA

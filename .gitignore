@@ -6,10 +6,14 @@
 *.Rproj
 
 # Main output files (manuscript only - everything else goes to archive/)
-output/*
-!output/.gitkeep
-!output/figures/.gitkeep
-!output/tables/.gitkeep
+# Track manuscript figures and tables, ignore intermediate directories
+output/figures_mrb/
+output/tables_mrb/
+output/objects/
+output/objects_mrb/
+output/reports_mrb/
+output/*.log
+output/*.txt
 
 # Archive directory - track these to preserve analytical decisions
 # !archive/
@@ -32,15 +36,17 @@ Thumbs.db
 
 # RMarkdown
 *.html
-*.pdf
 *_cache/
 *_files/
 
-# Specific large output directories
-figs/
-tables/
-figures/
-objects/
+# Allow manuscript PDFs in output/figures
+!output/figures/**/*.pdf
+
+# Specific large output directories (from CAFI_2025 - not used in MRB repo)
+# figs/
+# tables/
+# figures/
+# objects/
 
 # Console logs
 console_*.log

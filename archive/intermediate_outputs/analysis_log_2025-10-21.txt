@@ -1,0 +1,2181 @@
+=======================================================================
+MRB Coral Amount Analysis Pipeline
+Started: 2025-10-21 15:44:53.426646 
+=======================================================================
+
+
+-----------------------------------------------------------------------
+Running: 1.libraries.R 
+-----------------------------------------------------------------------
+✓ Completed: 1.libraries.R 
+
+-----------------------------------------------------------------------
+Running: 2.taxonomic-coverage.R 
+-----------------------------------------------------------------------
+✗ ERROR in 2.taxonomic-coverage.R : cannot open the connection 
+
+-----------------------------------------------------------------------
+Running: 3a.abundance.R 
+-----------------------------------------------------------------------
+
+--- Community total abundance model (family: negative binomial ) ---
+
+Call:
+MASS::glm.nb(formula = total_abun ~ treatment, data = totals_df, 
+    init.theta = 9.089923214, link = log)
+
+Coefficients:
+            Estimate Std. Error z value             Pr(>|z|)    
+(Intercept)  4.67801    0.08141  57.459 < 0.0000000000000002 ***
+treatment3   1.05047    0.15970   6.578 0.000000000047824033 ***
+treatment6   1.69929    0.20944   8.113 0.000000000000000492 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for Negative Binomial(9.0899) family taken to be 1)
+
+    Null deviance: 133.693  on 26  degrees of freedom
+Residual deviance:  28.143  on 24  degrees of freedom
+AIC: 300.65
+
+Number of Fisher Scoring iterations: 1
+
+
+              Theta:  9.09 
+          Std. Err.:  2.66 
+
+ 2 x log-likelihood:  -292.652 
+
+Omnibus treatment effect:
+       term LR Chisq Df                      Pr(>Chisq)
+1 treatment 105.5498  2 0.00000000000000000000001202706
+
+Estimated means (count scale):
+# A tibble: 3 × 7
+  treatment response std.error    df  null statistic   p.value
+  <chr>        <dbl>     <dbl> <dbl> <dbl>     <dbl>     <dbl>
+1 1             108.      8.76   Inf     1      57.5 0        
+2 3             307.     42.2    Inf     1      41.7 0        
+3 6             588.    114.     Inf     1      33.0 1.65e-239
+
+Pairwise contrasts (count scale):
+# A tibble: 3 × 9
+  contrast         ratio     SE    df asymp.LCL asymp.UCL  null z.ratio  p.value
+  <fct>            <dbl>  <dbl> <dbl>     <dbl>     <dbl> <dbl>   <dbl>    <dbl>
+1 treatment1 / tr… 0.350 0.0559   Inf     0.241     0.509     1   -6.58 1.43e-10
+2 treatment1 / tr… 0.183 0.0383   Inf     0.112     0.299     1   -8.11 3.87e-14
+3 treatment3 / tr… 0.523 0.124    Inf     0.300     0.911     1   -2.74 1.70e- 2
+✓ Completed: 3a.abundance.R 
+
+-----------------------------------------------------------------------
+Running: 4d.diversity.R 
+-----------------------------------------------------------------------
+Run 0 stress 0.1974115 
+Run 1 stress 0.1983816 
+Run 2 stress 0.195325 
+... New best solution
+... Procrustes: rmse 0.03349065  max resid 0.1178254 
+Run 3 stress 0.195325 
+... Procrustes: rmse 0.000002726249  max resid 0.000006380677 
+... Similar to previous best
+Run 4 stress 0.224433 
+Run 5 stress 0.2074891 
+Run 6 stress 0.1974115 
+Run 7 stress 0.195325 
+... Procrustes: rmse 0.000001523253  max resid 0.000003415143 
+... Similar to previous best
+Run 8 stress 0.2493941 
+Run 9 stress 0.2101113 
+Run 10 stress 0.1974115 
+Run 11 stress 0.1982497 
+Run 12 stress 0.2102411 
+Run 13 stress 0.2335681 
+Run 14 stress 0.195325 
+... Procrustes: rmse 0.000004356483  max resid 0.000008193362 
+... Similar to previous best
+Run 15 stress 0.2101114 
+Run 16 stress 0.207945 
+Run 17 stress 0.1974115 
+Run 18 stress 0.2325115 
+Run 19 stress 0.1983816 
+Run 20 stress 0.2074891 
+*** Best solution repeated 3 times
+Run 0 stress 0.09249504 
+Run 1 stress 0.1118405 
+Run 2 stress 0.1201388 
+Run 3 stress 0.1040532 
+Run 4 stress 0.09249504 
+... New best solution
+... Procrustes: rmse 0.0000228697  max resid 0.00008293591 
+... Similar to previous best
+Run 5 stress 0.1098076 
+Run 6 stress 0.1176264 
+Run 7 stress 0.1040531 
+Run 8 stress 0.09249504 
+... New best solution
+... Procrustes: rmse 0.00001118325  max resid 0.00004081287 
+... Similar to previous best
+Run 9 stress 0.1044453 
+Run 10 stress 0.1044453 
+Run 11 stress 0.09249505 
+... Procrustes: rmse 0.00003685675  max resid 0.0001363822 
+... Similar to previous best
+Run 12 stress 0.09249504 
+... New best solution
+... Procrustes: rmse 0.000002290924  max resid 0.000007662445 
+... Similar to previous best
+Run 13 stress 0.1118285 
+Run 14 stress 0.09249504 
+... Procrustes: rmse 0.000001935573  max resid 0.00000564003 
+... Similar to previous best
+Run 15 stress 0.09249504 
+... Procrustes: rmse 0.00003339624  max resid 0.0001238684 
+... Similar to previous best
+Run 16 stress 0.09249504 
+... New best solution
+... Procrustes: rmse 0.00001100414  max resid 0.00004023665 
+... Similar to previous best
+Run 17 stress 0.1044453 
+Run 18 stress 0.1127415 
+Run 19 stress 0.1044454 
+Run 20 stress 0.1048232 
+*** Best solution repeated 1 times
+# A tibble: 2 × 6
+  metric                 df     F    R2     p sig  
+  <chr>               <dbl> <dbl> <dbl> <dbl> <chr>
+1 Jaccard (incidence)     2  1.94 0.162 0.024 *    
+2 Gower (sqrt→z)          2  9.61 0.490 0.001 **   
+# A tibble: 6 × 9
+  group1 group2    df     F     R2     p metric              p_adj stars
+  <chr>  <chr>  <dbl> <dbl>  <dbl> <dbl> <chr>               <dbl> <chr>
+1 1      3          1  1.34 0.0694 0.212 Jaccard (incidence) 0.254 ""   
+2 1      6          1  2.89 0.161  0.005 Jaccard (incidence) 0.01  "*"  
+3 3      6          1  1.25 0.151  0.261 Jaccard (incidence) 0.261 ""   
+4 1      3          1  4.79 0.210  0.002 Gower (sqrt→z)      0.006 "**" 
+5 1      6          1 20.0  0.572  0.002 Gower (sqrt→z)      0.006 "**" 
+6 3      6          1  4.41 0.386  0.016 Gower (sqrt→z)      0.024 "*"  
+# A tibble: 5 × 7
+  scale               flavor                Df     F    R2     p sig  
+  <chr>               <chr>              <dbl> <dbl> <dbl> <dbl> <chr>
+1 Coral (strata=reef) Abundance              2  2.66 0.115 1     ""   
+2 Coral (strata=reef) Proportion             2  2.29 0.100 1     ""   
+3 Reef                Abundance              2  9.61 0.490 0.001 "**" 
+4 Reef                Proportion             2  1.66 0.142 0.045 "*"  
+5 Reef                Per-colony density     2  2.01 0.168 0.015 "*"  
+✓ Completed: 4d.diversity.R 
+
+-----------------------------------------------------------------------
+Running: 5.fishes.R 
+-----------------------------------------------------------------------
+✗ ERROR in 5.fishes.R : cannot open the connection 
+
+-----------------------------------------------------------------------
+Running: 6a.Coral.R 
+-----------------------------------------------------------------------
+# A tibble: 54 × 5
+   coral_id treatment reef     percent_alive percent_alive_scaled
+   <chr>    <fct>     <chr>            <dbl>                <dbl>
+ 1 POC100   1         Reef_3-4          0.4                  0.4 
+ 2 POC101   6         Reef_3-5          0.9                  0.9 
+ 3 POC102   6         Reef_3-5          0.9                  0.9 
+ 4 POC103   6         Reef_3-5          1                    1   
+ 5 POC104   6         Reef_3-5          0.5                  0.5 
+ 6 POC105   6         Reef_3-5          0.95                 0.95
+ 7 POC106   6         Reef_3-5          0.8                  0.8 
+ 8 POC107   1         Reef_3-6          1                    1   
+ 9 POC108   1         Reef_3-7          1                    1   
+10 POC109   3         Reef_3-8          1                    1   
+11 POC110   3         Reef_3-8          0.55                 0.55
+12 POC111   3         Reef_3-8          0.99                 0.99
+13 POC112   3         Reef_3-9          1                    1   
+14 POC113   3         Reef_3-9          1                    1   
+15 POC114   3         Reef_3-9          0.7                  0.7 
+16 POC61    1         Reef_1-1          1                    1   
+17 POC62    6         Reef_1-2          1                    1   
+18 POC63    6         Reef_1-2          0.8                  0.8 
+19 POC64    6         Reef_1-2          1                    1   
+20 POC65    6         Reef_1-2          1                    1   
+21 POC66    6         Reef_1-2          0.3                  0.3 
+22 POC67    6         Reef_1-2          1                    1   
+23 POC68    1         Reef_1-3          0.75                 0.75
+24 POC69    3         Reef_1-4          1                    1   
+25 POC70    3         Reef_1-4          1                    1   
+26 POC71    3         Reef_1-4          1                    1   
+27 POC72    1         Reef_1-5          1                    1   
+28 POC73    3         Reef_1-6          1                    1   
+29 POC74    3         Reef_1-6          0.85                 0.85
+30 POC75    3         Reef_1-6          1                    1   
+31 POC76    1         Reef_1-7          0.8                  0.8 
+32 POC77    1         Reef_1-8          1                    1   
+33 POC78    1         Reef_1-9          1                    1   
+34 POC79    1         Reef_2-1          0.75                 0.75
+35 POC80    1         Reef_2-2          1                    1   
+36 POC81    1         Reef_2-3          1                    1   
+37 POC82    3         Reef_2-4          1                    1   
+38 POC83    3         Reef_2-4          0.15                 0.15
+39 POC84    3         Reef_2-4          1                    1   
+40 POC85    1         Reef_2-5          0.2                  0.2 
+41 POC86    6         Reef_2-6          1                    1   
+42 POC87    6         Reef_2-6          0.9                  0.9 
+43 POC88    6         Reef_2-6          1                    1   
+44 POC89    6         Reef_2-6          1                    1   
+45 POC90    6         Reef_2-6          0.55                 0.55
+46 POC91    6         Reef_2-6          1                    1   
+47 POC92    1         Reef_2-7          0.95                 0.95
+48 POC93    1         Reef_2-8          1                    1   
+49 POC94    3         Reef_2-9          1                    1   
+50 POC95    3         Reef_2-9          1                    1   
+51 POC96    3         Reef_2-9          1                    1   
+52 POC97    1         Reef_3-1          0.95                 0.95
+53 POC98    1         Reef_3-2          1                    1   
+54 POC99    1         Reef_3-3          0.9                  0.9 
+Analysis of Deviance Table (Type III Wald chisquare tests)
+
+Response: log_final
+                     Chisq Df  Pr(>Chisq)    
+(Intercept)         4.3343  1     0.03735 *  
+log_init           23.6017  1 0.000001185 ***
+treatment           6.7939  2     0.03348 *  
+log_init:treatment  6.4793  2     0.03918 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Analysis of Deviance Table (Type III Wald chisquare tests)
+
+Response: log_final
+              Chisq Df    Pr(>Chisq)    
+(Intercept) 10.1248  1      0.001463 ** 
+log_init    28.4627  1 0.00000009552 ***
+treatment    2.6384  2      0.267345    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Analysis of Deviance Table (Type III Wald chisquare tests)
+
+Response: growth_vol_b
+               Chisq Df          Pr(>Chisq)    
+(Intercept) 166.3561  1 <0.0000000000000002 ***
+treatment     2.6116  2               0.271    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Analysis of Deviance Table (Type III Wald chisquare tests)
+
+Response: growth_sa
+              Chisq Df           Pr(>Chisq)    
+(Intercept) 64.0985  1 0.000000000000001184 ***
+treatment    3.2364  2               0.1983    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Analysis of Deviance Table (Type III Wald chisquare tests)
+
+Response: delta_volume
+                                 Chisq Df Pr(>Chisq)  
+(Intercept)                     0.1509  1    0.69772  
+surface_area_cm2_2019           6.3537  1    0.01171 *
+treatment                       2.4635  2    0.29178  
+surface_area_cm2_2019:treatment 1.9170  2    0.38347  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Analysis of Deviance Table (Type III Wald chisquare tests)
+
+Response: delta_volume
+                       Chisq Df Pr(>Chisq)  
+(Intercept)           1.0090  1    0.31514  
+surface_area_cm2_2019 5.8655  1    0.01544 *
+treatment             2.9045  2    0.23405  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+# A tibble: 44 × 9
+   coral_id reef     treatment percent_alive protein_mg_cm2 carb_mg_cm2
+   <chr>    <fct>    <fct>             <dbl>          <dbl>       <dbl>
+ 1 POC101   Reef_3-5 6                  0.9           0.536      0.0797
+ 2 POC102   Reef_3-5 6                  0.9           0.628      0.104 
+ 3 POC103   Reef_3-5 6                  1             0.650      0.0931
+ 4 POC105   Reef_3-5 6                  0.95          0.743      0.129 
+ 5 POC106   Reef_3-5 6                  0.8           0.425      0.0691
+ 6 POC107   Reef_3-6 1                  1             0.692      0.111 
+ 7 POC108   Reef_3-7 1                  1             0.646      0.112 
+ 8 POC109   Reef_3-8 3                  1             0.555      0.0760
+ 9 POC111   Reef_3-8 3                  0.99          0.533      0.112 
+10 POC112   Reef_3-9 3                  1             0.663      0.0949
+11 POC113   Reef_3-9 3                  1             0.932      0.122 
+12 POC61    Reef_1-1 1                  1             1.12       0.148 
+13 POC62    Reef_1-2 6                  1             0.562      0.0735
+14 POC63    Reef_1-2 6                  0.8           0.264      0.0422
+15 POC64    Reef_1-2 6                  1             0.665      0.0890
+16 POC65    Reef_1-2 6                  1             0.544      0.0674
+17 POC67    Reef_1-2 6                  1             0.604      0.0816
+18 POC69    Reef_1-4 3                  1             0.771      0.115 
+19 POC70    Reef_1-4 3                  1             0.692      0.0926
+20 POC71    Reef_1-4 3                  1             0.821      0.129 
+21 POC72    Reef_1-5 1                  1             0.776      0.122 
+22 POC73    Reef_1-6 3                  1             0.529      0.0819
+23 POC74    Reef_1-6 3                  0.85          0.471      0.0719
+24 POC75    Reef_1-6 3                  1             0.733      0.205 
+25 POC76    Reef_1-7 1                  0.8           0.483      0.0827
+26 POC77    Reef_1-8 1                  1             0.815      0.112 
+27 POC78    Reef_1-9 1                  1             0.556      0.0856
+28 POC80    Reef_2-2 1                  1             0.873      0.153 
+29 POC81    Reef_2-3 1                  1             0.895      0.147 
+30 POC82    Reef_2-4 3                  1             0.603      0.0884
+31 POC84    Reef_2-4 3                  1             0.770      0.109 
+32 POC86    Reef_2-6 6                  1             0.561      0.0824
+33 POC87    Reef_2-6 6                  0.9           0.599      0.0732
+34 POC88    Reef_2-6 6                  1             0.485      0.0707
+35 POC89    Reef_2-6 6                  1             0.593      0.0887
+36 POC91    Reef_2-6 6                  1             0.388      0.0630
+37 POC92    Reef_2-7 1                  0.95          0.695      0.110 
+38 POC93    Reef_2-8 1                  1             1.01       0.211 
+39 POC94    Reef_2-9 3                  1             0.438      0.0744
+40 POC95    Reef_2-9 3                  1             0.494      0.0829
+41 POC96    Reef_2-9 3                  1             0.532      0.0934
+42 POC97    Reef_3-1 1                  0.95          0.175      0.0400
+43 POC98    Reef_3-2 1                  1             0.654      0.109 
+44 POC99    Reef_3-3 1                  0.9           0.781      0.100 
+# ℹ 3 more variables: zoox_cells_cm2 <dbl>, afdw_mg_cm2 <dbl>,
+#   growth_vol_b <dbl>
+# A tibble: 6 × 11
+  metric      model      anova   tidy     glance   term     Df statistic p.value
+  <chr>       <list>     <list>  <list>   <list>   <chr> <dbl>     <dbl>   <dbl>
+1 protein_mg… <lmrMdLmT> <anova> <tibble> <tibble> trea…     2     3.04  0.219  
+2 carb_mg_cm2 <lmrMdLmT> <anova> <tibble> <tibble> trea…     2    10.0   0.00658
+3 zoox_cells… <lmrMdLmT> <anova> <tibble> <tibble> trea…     2     1.70  0.428  
+4 afdw_mg_cm2 <lmrMdLmT> <anova> <tibble> <tibble> trea…     2     4.40  0.111  
+5 PC1_physio… <lmrMdLmT> <anova> <tibble> <tibble> trea…     2     8.12  0.0172 
+6 PC2_physio… <lmrMdLmT> <anova> <tibble> <tibble> trea…     2     0.859 0.651  
+# ℹ 2 more variables: p.BH <dbl>, sig <chr>
+# A tibble: 10 × 9
+   source     metric             Df statistic p.value p_fmt   p.BH pBH_fmt sig  
+   <chr>      <chr>           <dbl>     <dbl>   <dbl> <chr>  <dbl> <chr>   <chr>
+ 1 physio/PCA carb_mg_cm2         2    10.0   0.00658 0.007 0.0658 0.066   "**" 
+ 2 physio/PCA PC1_physio_gro…     2     8.12  0.0172  0.017 0.0861 0.086   "*"  
+ 3 physio/PCA afdw_mg_cm2         2     4.40  0.111   0.111 0.339  0.339   ""   
+ 4 growth     growth_sa           2     3.24  0.198   0.198 0.339  0.339   ""   
+ 5 physio/PCA protein_mg_cm2      2     3.04  0.219   0.219 0.339  0.339   ""   
+ 6 growth     delta_volume_p…     2     2.90  0.234   0.234 0.339  0.339   ""   
+ 7 growth     log_final_volu…     2     2.64  0.267   0.267 0.339  0.339   ""   
+ 8 growth     growth_vol_b        2     2.61  0.271   0.271 0.339  0.339   ""   
+ 9 physio/PCA zoox_cells_cm2      2     1.70  0.428   0.428 0.476  0.476   ""   
+10 physio/PCA PC2_physio_gro…     2     0.859 0.651   0.651 0.651  0.651   ""   
+✓ Completed: 6a.Coral.R 
+
+-----------------------------------------------------------------------
+Running: 7b.coral-caffi.R 
+-----------------------------------------------------------------------
+<div id="pzveloiefp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+  <style>#pzveloiefp table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#pzveloiefp thead, #pzveloiefp tbody, #pzveloiefp tfoot, #pzveloiefp tr, #pzveloiefp td, #pzveloiefp th {
+  border-style: none;
+}
+
+#pzveloiefp p {
+  margin: 0;
+  padding: 0;
+}
+
+#pzveloiefp .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#pzveloiefp .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#pzveloiefp .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#pzveloiefp .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#pzveloiefp .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#pzveloiefp .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#pzveloiefp .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#pzveloiefp .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#pzveloiefp .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#pzveloiefp .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#pzveloiefp .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#pzveloiefp .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#pzveloiefp .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#pzveloiefp .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#pzveloiefp .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#pzveloiefp .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#pzveloiefp .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#pzveloiefp .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#pzveloiefp .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#pzveloiefp .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#pzveloiefp .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#pzveloiefp .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#pzveloiefp .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#pzveloiefp .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#pzveloiefp .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#pzveloiefp .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#pzveloiefp .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#pzveloiefp .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#pzveloiefp .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#pzveloiefp .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#pzveloiefp .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#pzveloiefp .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#pzveloiefp .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#pzveloiefp .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#pzveloiefp .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#pzveloiefp .gt_left {
+  text-align: left;
+}
+
+#pzveloiefp .gt_center {
+  text-align: center;
+}
+
+#pzveloiefp .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#pzveloiefp .gt_font_normal {
+  font-weight: normal;
+}
+
+#pzveloiefp .gt_font_bold {
+  font-weight: bold;
+}
+
+#pzveloiefp .gt_font_italic {
+  font-style: italic;
+}
+
+#pzveloiefp .gt_super {
+  font-size: 65%;
+}
+
+#pzveloiefp .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#pzveloiefp .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#pzveloiefp .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#pzveloiefp .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#pzveloiefp .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#pzveloiefp .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#pzveloiefp .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#pzveloiefp .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#pzveloiefp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+  <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+  <thead>
+    <tr class="gt_heading">
+      <td colspan="8" class="gt_heading gt_title gt_font_normal" style><span class='gt_from_md'><strong>LMM Summary: Community PC1 → Condition PC1</strong></span></td>
+    </tr>
+    <tr class="gt_heading">
+      <td colspan="8" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border" style>SQRT_CS (sqrt + center/scale), HELLINGER, SQRT (sqrt only)</td>
+    </tr>
+    <tr class="gt_col_headings">
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" scope="col" id="Matrix">Matrix</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="Estimate">Estimate</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="Std_Error">Std. Error</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="DF">df</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="t_stat">t-stat</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="p_value">p-value</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="CI_lower">CI Lower</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="CI_upper">CI Upper</th>
+    </tr>
+  </thead>
+  <tbody class="gt_table_body">
+    <tr><td headers="Matrix" class="gt_row gt_left">SQRT_CS</td>
+<td headers="Estimate" class="gt_row gt_right">0.301</td>
+<td headers="Std_Error" class="gt_row gt_right">0.116</td>
+<td headers="DF" class="gt_row gt_right">33.41321</td>
+<td headers="t_stat" class="gt_row gt_right">2.580</td>
+<td headers="p_value" class="gt_row gt_right">0.014</td>
+<td headers="CI_lower" class="gt_row gt_right">0.064</td>
+<td headers="CI_upper" class="gt_row gt_right">0.537</td></tr>
+    <tr><td headers="Matrix" class="gt_row gt_left">HELLINGER</td>
+<td headers="Estimate" class="gt_row gt_right">0.311</td>
+<td headers="Std_Error" class="gt_row gt_right">0.108</td>
+<td headers="DF" class="gt_row gt_right">25.15579</td>
+<td headers="t_stat" class="gt_row gt_right">2.890</td>
+<td headers="p_value" class="gt_row gt_right">0.008</td>
+<td headers="CI_lower" class="gt_row gt_right">0.090</td>
+<td headers="CI_upper" class="gt_row gt_right">0.533</td></tr>
+    <tr><td headers="Matrix" class="gt_row gt_left">SQRT</td>
+<td headers="Estimate" class="gt_row gt_right">0.180</td>
+<td headers="Std_Error" class="gt_row gt_right">0.123</td>
+<td headers="DF" class="gt_row gt_right">37.07822</td>
+<td headers="t_stat" class="gt_row gt_right">1.460</td>
+<td headers="p_value" class="gt_row gt_right">0.152</td>
+<td headers="CI_lower" class="gt_row gt_right">−0.069</td>
+<td headers="CI_upper" class="gt_row gt_right">0.429</td></tr>
+  </tbody>
+  
+  
+</table>
+</div>
+<div id="duhtxcdzeb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+  <style>#duhtxcdzeb table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#duhtxcdzeb thead, #duhtxcdzeb tbody, #duhtxcdzeb tfoot, #duhtxcdzeb tr, #duhtxcdzeb td, #duhtxcdzeb th {
+  border-style: none;
+}
+
+#duhtxcdzeb p {
+  margin: 0;
+  padding: 0;
+}
+
+#duhtxcdzeb .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#duhtxcdzeb .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#duhtxcdzeb .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#duhtxcdzeb .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#duhtxcdzeb .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#duhtxcdzeb .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#duhtxcdzeb .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#duhtxcdzeb .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#duhtxcdzeb .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#duhtxcdzeb .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#duhtxcdzeb .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#duhtxcdzeb .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#duhtxcdzeb .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#duhtxcdzeb .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#duhtxcdzeb .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#duhtxcdzeb .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#duhtxcdzeb .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#duhtxcdzeb .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#duhtxcdzeb .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#duhtxcdzeb .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#duhtxcdzeb .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#duhtxcdzeb .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#duhtxcdzeb .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#duhtxcdzeb .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#duhtxcdzeb .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#duhtxcdzeb .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#duhtxcdzeb .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#duhtxcdzeb .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#duhtxcdzeb .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#duhtxcdzeb .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#duhtxcdzeb .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#duhtxcdzeb .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#duhtxcdzeb .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#duhtxcdzeb .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#duhtxcdzeb .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#duhtxcdzeb .gt_left {
+  text-align: left;
+}
+
+#duhtxcdzeb .gt_center {
+  text-align: center;
+}
+
+#duhtxcdzeb .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#duhtxcdzeb .gt_font_normal {
+  font-weight: normal;
+}
+
+#duhtxcdzeb .gt_font_bold {
+  font-weight: bold;
+}
+
+#duhtxcdzeb .gt_font_italic {
+  font-style: italic;
+}
+
+#duhtxcdzeb .gt_super {
+  font-size: 65%;
+}
+
+#duhtxcdzeb .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#duhtxcdzeb .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#duhtxcdzeb .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#duhtxcdzeb .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#duhtxcdzeb .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#duhtxcdzeb .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#duhtxcdzeb .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#duhtxcdzeb .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#duhtxcdzeb div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+  <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+  <thead>
+    <tr class="gt_heading">
+      <td colspan="12" class="gt_heading gt_title gt_font_normal" style><span class='gt_from_md'><strong>Top-20 species (by |RAW PC1 loading|): LMM on Coral condition PC1</strong></span></td>
+    </tr>
+    <tr class="gt_heading">
+      <td colspan="12" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border" style>Model: cond_PC1 ~ sqrt(abundance) + (1 | reef)</td>
+    </tr>
+    <tr class="gt_col_headings">
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" scope="col" id="species">Species</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" scope="col" id="term">term</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="estimate">β (sqrt abundance)</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="std.error">SE</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="df">df</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="statistic">statistic</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="p.value">p</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="conf.low">CI low</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="conf.high">CI high</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="loading">RAW PC1 loading</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="sign">sign</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="p_adj_hochberg">p (Hochberg)</th>
+    </tr>
+  </thead>
+  <tbody class="gt_table_body">
+    <tr><td headers="species" class="gt_row gt_left">Caracanthus maculatus</td>
+<td headers="term" class="gt_row gt_left">sqrt_abund</td>
+<td headers="estimate" class="gt_row gt_right">1.4200</td>
+<td headers="std.error" class="gt_row gt_right">0.394</td>
+<td headers="df" class="gt_row gt_right">40.08468</td>
+<td headers="statistic" class="gt_row gt_right">3.61255109</td>
+<td headers="p.value" class="gt_row gt_right">0.000835</td>
+<td headers="conf.low" class="gt_row gt_right">0.6270</td>
+<td headers="conf.high" class="gt_row gt_right">2.2200</td>
+<td headers="loading" class="gt_row gt_right">0.211</td>
+<td headers="sign" class="gt_row gt_right">+</td>
+<td headers="p_adj_hochberg" class="gt_row gt_right">0.0167</td></tr>
+    <tr><td headers="species" class="gt_row gt_left">Luniella pugil</td>
+<td headers="term" class="gt_row gt_left">sqrt_abund</td>
+<td headers="estimate" class="gt_row gt_right">-0.9170</td>
+<td headers="std.error" class="gt_row gt_right">0.354</td>
+<td headers="df" class="gt_row gt_right">38.54663</td>
+<td headers="statistic" class="gt_row gt_right">-2.58874520</td>
+<td headers="p.value" class="gt_row gt_right">0.013500</td>
+<td headers="conf.low" class="gt_row gt_right">-1.6300</td>
+<td headers="conf.high" class="gt_row gt_right">-0.2000</td>
+<td headers="loading" class="gt_row gt_right">-0.210</td>
+<td headers="sign" class="gt_row gt_right">-</td>
+<td headers="p_adj_hochberg" class="gt_row gt_right">0.2570</td></tr>
+    <tr><td headers="species" class="gt_row gt_left">Alpheus diadema</td>
+<td headers="term" class="gt_row gt_left">sqrt_abund</td>
+<td headers="estimate" class="gt_row gt_right">-0.9950</td>
+<td headers="std.error" class="gt_row gt_right">0.474</td>
+<td headers="df" class="gt_row gt_right">39.05989</td>
+<td headers="statistic" class="gt_row gt_right">-2.10083456</td>
+<td headers="p.value" class="gt_row gt_right">0.042200</td>
+<td headers="conf.low" class="gt_row gt_right">-1.9500</td>
+<td headers="conf.high" class="gt_row gt_right">-0.0371</td>
+<td headers="loading" class="gt_row gt_right">-0.225</td>
+<td headers="sign" class="gt_row gt_right">-</td>
+<td headers="p_adj_hochberg" class="gt_row gt_right">0.7590</td></tr>
+    <tr><td headers="species" class="gt_row gt_left">Calcinus latens</td>
+<td headers="term" class="gt_row gt_left">sqrt_abund</td>
+<td headers="estimate" class="gt_row gt_right">0.4540</td>
+<td headers="std.error" class="gt_row gt_right">0.251</td>
+<td headers="df" class="gt_row gt_right">41.82243</td>
+<td headers="statistic" class="gt_row gt_right">1.80628408</td>
+<td headers="p.value" class="gt_row gt_right">0.078100</td>
+<td headers="conf.low" class="gt_row gt_right">-0.0533</td>
+<td headers="conf.high" class="gt_row gt_right">0.9610</td>
+<td headers="loading" class="gt_row gt_right">0.141</td>
+<td headers="sign" class="gt_row gt_right">+</td>
+<td headers="p_adj_hochberg" class="gt_row gt_right">0.9630</td></tr>
+    <tr><td headers="species" class="gt_row gt_left">Periclimenes watamuae</td>
+<td headers="term" class="gt_row gt_left">sqrt_abund</td>
+<td headers="estimate" class="gt_row gt_right">0.2130</td>
+<td headers="std.error" class="gt_row gt_right">0.129</td>
+<td headers="df" class="gt_row gt_right">41.89089</td>
+<td headers="statistic" class="gt_row gt_right">1.64397474</td>
+<td headers="p.value" class="gt_row gt_right">0.108000</td>
+<td headers="conf.low" class="gt_row gt_right">-0.0484</td>
+<td headers="conf.high" class="gt_row gt_right">0.4740</td>
+<td headers="loading" class="gt_row gt_right">0.177</td>
+<td headers="sign" class="gt_row gt_right">+</td>
+<td headers="p_adj_hochberg" class="gt_row gt_right">0.9630</td></tr>
+    <tr><td headers="species" class="gt_row gt_left">Dascyllus flavicaudus</td>
+<td headers="term" class="gt_row gt_left">sqrt_abund</td>
+<td headers="estimate" class="gt_row gt_right">0.3210</td>
+<td headers="std.error" class="gt_row gt_right">0.204</td>
+<td headers="df" class="gt_row gt_right">30.96295</td>
+<td headers="statistic" class="gt_row gt_right">1.57828376</td>
+<td headers="p.value" class="gt_row gt_right">0.125000</td>
+<td headers="conf.low" class="gt_row gt_right">-0.0939</td>
+<td headers="conf.high" class="gt_row gt_right">0.7360</td>
+<td headers="loading" class="gt_row gt_right">0.171</td>
+<td headers="sign" class="gt_row gt_right">+</td>
+<td headers="p_adj_hochberg" class="gt_row gt_right">0.9630</td></tr>
+    <tr><td headers="species" class="gt_row gt_left">Harpiliopsis spinigera</td>
+<td headers="term" class="gt_row gt_left">sqrt_abund</td>
+<td headers="estimate" class="gt_row gt_right">0.4560</td>
+<td headers="std.error" class="gt_row gt_right">0.308</td>
+<td headers="df" class="gt_row gt_right">39.79076</td>
+<td headers="statistic" class="gt_row gt_right">1.48389726</td>
+<td headers="p.value" class="gt_row gt_right">0.146000</td>
+<td headers="conf.low" class="gt_row gt_right">-0.1650</td>
+<td headers="conf.high" class="gt_row gt_right">1.0800</td>
+<td headers="loading" class="gt_row gt_right">0.212</td>
+<td headers="sign" class="gt_row gt_right">+</td>
+<td headers="p_adj_hochberg" class="gt_row gt_right">0.9630</td></tr>
+    <tr><td headers="species" class="gt_row gt_left">Apataxia cerithiiformis</td>
+<td headers="term" class="gt_row gt_left">sqrt_abund</td>
+<td headers="estimate" class="gt_row gt_right">-0.2940</td>
+<td headers="std.error" class="gt_row gt_right">0.207</td>
+<td headers="df" class="gt_row gt_right">38.09038</td>
+<td headers="statistic" class="gt_row gt_right">-1.41953570</td>
+<td headers="p.value" class="gt_row gt_right">0.164000</td>
+<td headers="conf.low" class="gt_row gt_right">-0.7130</td>
+<td headers="conf.high" class="gt_row gt_right">0.1250</td>
+<td headers="loading" class="gt_row gt_right">-0.199</td>
+<td headers="sign" class="gt_row gt_right">-</td>
+<td headers="p_adj_hochberg" class="gt_row gt_right">0.9630</td></tr>
+    <tr><td headers="species" class="gt_row gt_left">Zafra hahajimana</td>
+<td headers="term" class="gt_row gt_left">sqrt_abund</td>
+<td headers="estimate" class="gt_row gt_right">0.5590</td>
+<td headers="std.error" class="gt_row gt_right">0.453</td>
+<td headers="df" class="gt_row gt_right">37.07141</td>
+<td headers="statistic" class="gt_row gt_right">1.23410481</td>
+<td headers="p.value" class="gt_row gt_right">0.225000</td>
+<td headers="conf.low" class="gt_row gt_right">-0.3590</td>
+<td headers="conf.high" class="gt_row gt_right">1.4800</td>
+<td headers="loading" class="gt_row gt_right">-0.196</td>
+<td headers="sign" class="gt_row gt_right">-</td>
+<td headers="p_adj_hochberg" class="gt_row gt_right">0.9630</td></tr>
+    <tr><td headers="species" class="gt_row gt_left">Halichoeres trimaculatus</td>
+<td headers="term" class="gt_row gt_left">sqrt_abund</td>
+<td headers="estimate" class="gt_row gt_right">0.6330</td>
+<td headers="std.error" class="gt_row gt_right">0.532</td>
+<td headers="df" class="gt_row gt_right">40.14946</td>
+<td headers="statistic" class="gt_row gt_right">1.19024041</td>
+<td headers="p.value" class="gt_row gt_right">0.241000</td>
+<td headers="conf.low" class="gt_row gt_right">-0.4420</td>
+<td headers="conf.high" class="gt_row gt_right">1.7100</td>
+<td headers="loading" class="gt_row gt_right">0.143</td>
+<td headers="sign" class="gt_row gt_right">+</td>
+<td headers="p_adj_hochberg" class="gt_row gt_right">0.9630</td></tr>
+    <tr><td headers="species" class="gt_row gt_left">Galathea mauritiana</td>
+<td headers="term" class="gt_row gt_left">sqrt_abund</td>
+<td headers="estimate" class="gt_row gt_right">-0.3430</td>
+<td headers="std.error" class="gt_row gt_right">0.299</td>
+<td headers="df" class="gt_row gt_right">41.06917</td>
+<td headers="statistic" class="gt_row gt_right">-1.14713989</td>
+<td headers="p.value" class="gt_row gt_right">0.258000</td>
+<td headers="conf.low" class="gt_row gt_right">-0.9480</td>
+<td headers="conf.high" class="gt_row gt_right">0.2610</td>
+<td headers="loading" class="gt_row gt_right">-0.291</td>
+<td headers="sign" class="gt_row gt_right">-</td>
+<td headers="p_adj_hochberg" class="gt_row gt_right">0.9630</td></tr>
+    <tr><td headers="species" class="gt_row gt_left">Alpheus lottini</td>
+<td headers="term" class="gt_row gt_left">sqrt_abund</td>
+<td headers="estimate" class="gt_row gt_right">-0.2780</td>
+<td headers="std.error" class="gt_row gt_right">0.303</td>
+<td headers="df" class="gt_row gt_right">38.16581</td>
+<td headers="statistic" class="gt_row gt_right">-0.91824191</td>
+<td headers="p.value" class="gt_row gt_right">0.364000</td>
+<td headers="conf.low" class="gt_row gt_right">-0.8920</td>
+<td headers="conf.high" class="gt_row gt_right">0.3350</td>
+<td headers="loading" class="gt_row gt_right">-0.126</td>
+<td headers="sign" class="gt_row gt_right">-</td>
+<td headers="p_adj_hochberg" class="gt_row gt_right">0.9630</td></tr>
+    <tr><td headers="species" class="gt_row gt_left">Mitrella moleculina</td>
+<td headers="term" class="gt_row gt_left">sqrt_abund</td>
+<td headers="estimate" class="gt_row gt_right">-0.3420</td>
+<td headers="std.error" class="gt_row gt_right">0.427</td>
+<td headers="df" class="gt_row gt_right">38.01192</td>
+<td headers="statistic" class="gt_row gt_right">-0.80042421</td>
+<td headers="p.value" class="gt_row gt_right">0.428000</td>
+<td headers="conf.low" class="gt_row gt_right">-1.2100</td>
+<td headers="conf.high" class="gt_row gt_right">0.5230</td>
+<td headers="loading" class="gt_row gt_right">-0.239</td>
+<td headers="sign" class="gt_row gt_right">-</td>
+<td headers="p_adj_hochberg" class="gt_row gt_right">0.9630</td></tr>
+    <tr><td headers="species" class="gt_row gt_left">Paragobiodon modestus</td>
+<td headers="term" class="gt_row gt_left">sqrt_abund</td>
+<td headers="estimate" class="gt_row gt_right">-0.1940</td>
+<td headers="std.error" class="gt_row gt_right">0.266</td>
+<td headers="df" class="gt_row gt_right">41.98731</td>
+<td headers="statistic" class="gt_row gt_right">-0.72710149</td>
+<td headers="p.value" class="gt_row gt_right">0.471000</td>
+<td headers="conf.low" class="gt_row gt_right">-0.7310</td>
+<td headers="conf.high" class="gt_row gt_right">0.3440</td>
+<td headers="loading" class="gt_row gt_right">-0.154</td>
+<td headers="sign" class="gt_row gt_right">-</td>
+<td headers="p_adj_hochberg" class="gt_row gt_right">0.9630</td></tr>
+    <tr><td headers="species" class="gt_row gt_left">Strigatella assimilis</td>
+<td headers="term" class="gt_row gt_left">sqrt_abund</td>
+<td headers="estimate" class="gt_row gt_right">0.2640</td>
+<td headers="std.error" class="gt_row gt_right">0.435</td>
+<td headers="df" class="gt_row gt_right">40.95648</td>
+<td headers="statistic" class="gt_row gt_right">0.60564667</td>
+<td headers="p.value" class="gt_row gt_right">0.548000</td>
+<td headers="conf.low" class="gt_row gt_right">-0.6160</td>
+<td headers="conf.high" class="gt_row gt_right">1.1400</td>
+<td headers="loading" class="gt_row gt_right">-0.251</td>
+<td headers="sign" class="gt_row gt_right">-</td>
+<td headers="p_adj_hochberg" class="gt_row gt_right">0.9630</td></tr>
+    <tr><td headers="species" class="gt_row gt_left">Cerithium zebrum</td>
+<td headers="term" class="gt_row gt_left">sqrt_abund</td>
+<td headers="estimate" class="gt_row gt_right">-0.1190</td>
+<td headers="std.error" class="gt_row gt_right">0.287</td>
+<td headers="df" class="gt_row gt_right">41.96489</td>
+<td headers="statistic" class="gt_row gt_right">-0.41632082</td>
+<td headers="p.value" class="gt_row gt_right">0.679000</td>
+<td headers="conf.low" class="gt_row gt_right">-0.6990</td>
+<td headers="conf.high" class="gt_row gt_right">0.4600</td>
+<td headers="loading" class="gt_row gt_right">-0.179</td>
+<td headers="sign" class="gt_row gt_right">-</td>
+<td headers="p_adj_hochberg" class="gt_row gt_right">0.9630</td></tr>
+    <tr><td headers="species" class="gt_row gt_left">Diala albugo</td>
+<td headers="term" class="gt_row gt_left">sqrt_abund</td>
+<td headers="estimate" class="gt_row gt_right">-0.0992</td>
+<td headers="std.error" class="gt_row gt_right">0.266</td>
+<td headers="df" class="gt_row gt_right">38.80632</td>
+<td headers="statistic" class="gt_row gt_right">-0.37220025</td>
+<td headers="p.value" class="gt_row gt_right">0.712000</td>
+<td headers="conf.low" class="gt_row gt_right">-0.6380</td>
+<td headers="conf.high" class="gt_row gt_right">0.4400</td>
+<td headers="loading" class="gt_row gt_right">-0.202</td>
+<td headers="sign" class="gt_row gt_right">-</td>
+<td headers="p_adj_hochberg" class="gt_row gt_right">0.9630</td></tr>
+    <tr><td headers="species" class="gt_row gt_left">Stomatolina rubra</td>
+<td headers="term" class="gt_row gt_left">sqrt_abund</td>
+<td headers="estimate" class="gt_row gt_right">-0.1460</td>
+<td headers="std.error" class="gt_row gt_right">0.472</td>
+<td headers="df" class="gt_row gt_right">40.93238</td>
+<td headers="statistic" class="gt_row gt_right">-0.30944563</td>
+<td headers="p.value" class="gt_row gt_right">0.759000</td>
+<td headers="conf.low" class="gt_row gt_right">-1.1000</td>
+<td headers="conf.high" class="gt_row gt_right">0.8080</td>
+<td headers="loading" class="gt_row gt_right">-0.272</td>
+<td headers="sign" class="gt_row gt_right">-</td>
+<td headers="p_adj_hochberg" class="gt_row gt_right">0.9630</td></tr>
+    <tr><td headers="species" class="gt_row gt_left">Diala semistriata</td>
+<td headers="term" class="gt_row gt_left">sqrt_abund</td>
+<td headers="estimate" class="gt_row gt_right">-0.0703</td>
+<td headers="std.error" class="gt_row gt_right">0.297</td>
+<td headers="df" class="gt_row gt_right">40.42769</td>
+<td headers="statistic" class="gt_row gt_right">-0.23657364</td>
+<td headers="p.value" class="gt_row gt_right">0.814000</td>
+<td headers="conf.low" class="gt_row gt_right">-0.6700</td>
+<td headers="conf.high" class="gt_row gt_right">0.5300</td>
+<td headers="loading" class="gt_row gt_right">-0.231</td>
+<td headers="sign" class="gt_row gt_right">-</td>
+<td headers="p_adj_hochberg" class="gt_row gt_right">0.9630</td></tr>
+    <tr><td headers="species" class="gt_row gt_left">Trapezia serenei</td>
+<td headers="term" class="gt_row gt_left">sqrt_abund</td>
+<td headers="estimate" class="gt_row gt_right">-0.0225</td>
+<td headers="std.error" class="gt_row gt_right">0.486</td>
+<td headers="df" class="gt_row gt_right">41.99961</td>
+<td headers="statistic" class="gt_row gt_right">-0.04624454</td>
+<td headers="p.value" class="gt_row gt_right">0.963000</td>
+<td headers="conf.low" class="gt_row gt_right">-1.0000</td>
+<td headers="conf.high" class="gt_row gt_right">0.9590</td>
+<td headers="loading" class="gt_row gt_right">-0.265</td>
+<td headers="sign" class="gt_row gt_right">-</td>
+<td headers="p_adj_hochberg" class="gt_row gt_right">0.9630</td></tr>
+  </tbody>
+  
+  
+</table>
+</div>
+  - afdw_mg_cm2: Caracanthus_maculatus (0.38); Athanas_djiboutensis (0.32)
+  - carb_mg_cm2: afdw_mg_cm2 (0.55); zoox_cells_cm2 (0.36); Caracanthus_maculatus (0.35); Luniella_pugil (-0.34); Periclimenes_watamuae (0.32); Fennera_chacei (0.30)
+  - growth_vol_b: Dascyllus_aruanus (0.41); Harpiliopsis_spinigera (0.38); protein_mg_cm2 (0.37); Caracanthus_maculatus (0.33); Synalpheus_charon (-0.31)
+  - protein_mg_cm2: carb_mg_cm2 (0.78); afdw_mg_cm2 (0.51); Caracanthus_maculatus (0.41); Fennera_chacei (0.39); Luniella_pugil (-0.33); Dascyllus_flavicaudus (0.32)
+  - zoox_cells_cm2: Galeropsis_monodonta (0.51); Galathea_mauritiana (-0.45); Zafra_hahajimana (0.38); Apataxia_cerithiiformis (-0.38); Stomatolina_rubra (-0.34); afdw_mg_cm2 (0.34) 
+# A tibble: 5 × 5
+  trait        species                     r Effect   abs_weight
+  <chr>        <chr>                   <dbl> <chr>         <dbl>
+1 growth_vol_b Dascyllus_aruanus       0.408 Positive      0.408
+2 growth_vol_b Harpiliopsis_spinigera  0.380 Positive      0.380
+3 growth_vol_b protein_mg_cm2          0.367 Positive      0.367
+4 growth_vol_b Caracanthus_maculatus   0.325 Positive      0.325
+5 growth_vol_b Synalpheus_charon      -0.313 Negative      0.313
+# A tibble: 6 × 5
+  trait          species                    r Effect   abs_weight
+  <chr>          <chr>                  <dbl> <chr>         <dbl>
+1 protein_mg_cm2 carb_mg_cm2            0.783 Positive      0.783
+2 protein_mg_cm2 afdw_mg_cm2            0.510 Positive      0.510
+3 protein_mg_cm2 Caracanthus_maculatus  0.406 Positive      0.406
+4 protein_mg_cm2 Fennera_chacei         0.390 Positive      0.390
+5 protein_mg_cm2 Luniella_pugil        -0.333 Negative      0.333
+6 protein_mg_cm2 Dascyllus_flavicaudus  0.316 Positive      0.316
+# A tibble: 6 × 5
+  trait       species                    r Effect   abs_weight
+  <chr>       <chr>                  <dbl> <chr>         <dbl>
+1 carb_mg_cm2 afdw_mg_cm2            0.548 Positive      0.548
+2 carb_mg_cm2 zoox_cells_cm2         0.361 Positive      0.361
+3 carb_mg_cm2 Caracanthus_maculatus  0.348 Positive      0.348
+4 carb_mg_cm2 Luniella_pugil        -0.343 Negative      0.343
+5 carb_mg_cm2 Periclimenes_watamuae  0.322 Positive      0.322
+6 carb_mg_cm2 Fennera_chacei         0.301 Positive      0.301
+# A tibble: 6 × 5
+  trait          species                      r Effect   abs_weight
+  <chr>          <chr>                    <dbl> <chr>         <dbl>
+1 zoox_cells_cm2 Galeropsis_monodonta     0.505 Positive      0.505
+2 zoox_cells_cm2 Galathea_mauritiana     -0.446 Negative      0.446
+3 zoox_cells_cm2 Zafra_hahajimana         0.381 Positive      0.381
+4 zoox_cells_cm2 Apataxia_cerithiiformis -0.381 Negative      0.381
+5 zoox_cells_cm2 Stomatolina_rubra       -0.343 Negative      0.343
+6 zoox_cells_cm2 afdw_mg_cm2              0.340 Positive      0.340
+# A tibble: 2 × 5
+  trait       species                   r Effect   abs_weight
+  <chr>       <chr>                 <dbl> <chr>         <dbl>
+1 afdw_mg_cm2 Caracanthus_maculatus 0.379 Positive      0.379
+2 afdw_mg_cm2 Athanas_djiboutensis  0.317 Positive      0.317
+                     name    Type degree strength betweenness
+        Stomatolina_rubra Species      9 3.927249  0.08414634
+           protein_mg_cm2   Trait      7 3.105605  0.06951220
+ Coralliogalathea_humilis Species      7 3.025761  0.05000000
+              carb_mg_cm2   Trait      7 3.005466  0.03902439
+           zoox_cells_cm2   Trait      7 2.757821  0.15243902
+      Galathea_mauritiana Species      7 2.718374  0.12804878
+         Trapezia_serenei Species      7 2.593030  0.14634146
+    Caracanthus_maculatus Species      6 2.195933  0.03536585
+        Dascyllus_aruanus Species      6 2.157113  0.11707317
+    Dascyllus_flavicaudus Species      6 2.096575  0.05609756
+           Fennera_chacei Species      6 2.057758  0.02560976
+      Mitrella_moleculina Species      5 2.143779  0.03658537
+              afdw_mg_cm2   Trait      5 2.093339  0.08414634
+   Harpiliopsis_spinigera Species      5 2.004562  0.03902439
+         Cerithium_zebrum Species      5 1.974664  0.04878049
+
+----- COPY/PASTE LINES -----
+We standardized all variables and retained Pearson correlations with |r| ≥ 0.30 (n_edges = 89; positive = 75; negative = 14).
+The resulting network comprised 42 nodes (5 trait variables; 37 species variables).
+Strongest association observed: protein_mg_cm2 – carb_mg_cm2 (r = 0.78).
+Per-trait top species (|r|):
+  - afdw_mg_cm2: Caracanthus_maculatus (0.38); Athanas_djiboutensis (0.32)
+  - afdw_mg_cm2: Caracanthus_maculatus (0.38); Athanas_djiboutensis (0.32)
+  - carb_mg_cm2: afdw_mg_cm2 (0.55); zoox_cells_cm2 (0.36); Caracanthus_maculatus (0.35); Luniella_pugil (-0.34); Periclimenes_watamuae (0.32); Fennera_chacei (0.30)
+  - carb_mg_cm2: afdw_mg_cm2 (0.55); zoox_cells_cm2 (0.36); Caracanthus_maculatus (0.35); Luniella_pugil (-0.34); Periclimenes_watamuae (0.32); Fennera_chacei (0.30)
+  - carb_mg_cm2: afdw_mg_cm2 (0.55); zoox_cells_cm2 (0.36); Caracanthus_maculatus (0.35); Luniella_pugil (-0.34); Periclimenes_watamuae (0.32); Fennera_chacei (0.30)
+  - carb_mg_cm2: afdw_mg_cm2 (0.55); zoox_cells_cm2 (0.36); Caracanthus_maculatus (0.35); Luniella_pugil (-0.34); Periclimenes_watamuae (0.32); Fennera_chacei (0.30)
+  - carb_mg_cm2: afdw_mg_cm2 (0.55); zoox_cells_cm2 (0.36); Caracanthus_maculatus (0.35); Luniella_pugil (-0.34); Periclimenes_watamuae (0.32); Fennera_chacei (0.30)
+  - carb_mg_cm2: afdw_mg_cm2 (0.55); zoox_cells_cm2 (0.36); Caracanthus_maculatus (0.35); Luniella_pugil (-0.34); Periclimenes_watamuae (0.32); Fennera_chacei (0.30)
+  - growth_vol_b: Dascyllus_aruanus (0.41); Harpiliopsis_spinigera (0.38); protein_mg_cm2 (0.37); Caracanthus_maculatus (0.33); Synalpheus_charon (-0.31)
+  - growth_vol_b: Dascyllus_aruanus (0.41); Harpiliopsis_spinigera (0.38); protein_mg_cm2 (0.37); Caracanthus_maculatus (0.33); Synalpheus_charon (-0.31)
+  - growth_vol_b: Dascyllus_aruanus (0.41); Harpiliopsis_spinigera (0.38); protein_mg_cm2 (0.37); Caracanthus_maculatus (0.33); Synalpheus_charon (-0.31)
+  - growth_vol_b: Dascyllus_aruanus (0.41); Harpiliopsis_spinigera (0.38); protein_mg_cm2 (0.37); Caracanthus_maculatus (0.33); Synalpheus_charon (-0.31)
+  - growth_vol_b: Dascyllus_aruanus (0.41); Harpiliopsis_spinigera (0.38); protein_mg_cm2 (0.37); Caracanthus_maculatus (0.33); Synalpheus_charon (-0.31)
+  - protein_mg_cm2: carb_mg_cm2 (0.78); afdw_mg_cm2 (0.51); Caracanthus_maculatus (0.41); Fennera_chacei (0.39); Luniella_pugil (-0.33); Dascyllus_flavicaudus (0.32)
+  - protein_mg_cm2: carb_mg_cm2 (0.78); afdw_mg_cm2 (0.51); Caracanthus_maculatus (0.41); Fennera_chacei (0.39); Luniella_pugil (-0.33); Dascyllus_flavicaudus (0.32)
+  - protein_mg_cm2: carb_mg_cm2 (0.78); afdw_mg_cm2 (0.51); Caracanthus_maculatus (0.41); Fennera_chacei (0.39); Luniella_pugil (-0.33); Dascyllus_flavicaudus (0.32)
+  - protein_mg_cm2: carb_mg_cm2 (0.78); afdw_mg_cm2 (0.51); Caracanthus_maculatus (0.41); Fennera_chacei (0.39); Luniella_pugil (-0.33); Dascyllus_flavicaudus (0.32)
+  - protein_mg_cm2: carb_mg_cm2 (0.78); afdw_mg_cm2 (0.51); Caracanthus_maculatus (0.41); Fennera_chacei (0.39); Luniella_pugil (-0.33); Dascyllus_flavicaudus (0.32)
+  - protein_mg_cm2: carb_mg_cm2 (0.78); afdw_mg_cm2 (0.51); Caracanthus_maculatus (0.41); Fennera_chacei (0.39); Luniella_pugil (-0.33); Dascyllus_flavicaudus (0.32)
+  - zoox_cells_cm2: Galeropsis_monodonta (0.51); Galathea_mauritiana (-0.45); Zafra_hahajimana (0.38); Apataxia_cerithiiformis (-0.38); Stomatolina_rubra (-0.34); afdw_mg_cm2 (0.34)
+  - zoox_cells_cm2: Galeropsis_monodonta (0.51); Galathea_mauritiana (-0.45); Zafra_hahajimana (0.38); Apataxia_cerithiiformis (-0.38); Stomatolina_rubra (-0.34); afdw_mg_cm2 (0.34)
+  - zoox_cells_cm2: Galeropsis_monodonta (0.51); Galathea_mauritiana (-0.45); Zafra_hahajimana (0.38); Apataxia_cerithiiformis (-0.38); Stomatolina_rubra (-0.34); afdw_mg_cm2 (0.34)
+  - zoox_cells_cm2: Galeropsis_monodonta (0.51); Galathea_mauritiana (-0.45); Zafra_hahajimana (0.38); Apataxia_cerithiiformis (-0.38); Stomatolina_rubra (-0.34); afdw_mg_cm2 (0.34)
+  - zoox_cells_cm2: Galeropsis_monodonta (0.51); Galathea_mauritiana (-0.45); Zafra_hahajimana (0.38); Apataxia_cerithiiformis (-0.38); Stomatolina_rubra (-0.34); afdw_mg_cm2 (0.34)
+  - zoox_cells_cm2: Galeropsis_monodonta (0.51); Galathea_mauritiana (-0.45); Zafra_hahajimana (0.38); Apataxia_cerithiiformis (-0.38); Stomatolina_rubra (-0.34); afdw_mg_cm2 (0.34) 
+We computed unweighted degree, distance-weighted betweenness (edge cost = 1/|r|), and node strength (sum |r|).
+----- END COPY/PASTE -----
+✓ Completed: 7b.coral-caffi.R 
+
+-----------------------------------------------------------------------
+Running: 8.null-models.R 
+-----------------------------------------------------------------------
+✗ ERROR in 8.null-models.R : cannot open the connection 
+
+-----------------------------------------------------------------------
+Running: 9.coral-physio.R 
+-----------------------------------------------------------------------
+Rows: 53
+Columns: 37
+$ coral_id              <chr> "FE-POC100", "FE-POC101", "FE-POC102", "FE-POC10…
+$ slurry_date           <chr> "6/22/2021", "6/22/2021", "6/22/2021", "6/22/202…
+$ nub                   <dbl> 3, 2, 3, 3, 2, 2, 3, 3, 1, 1, 2, 3, 2, 2, 1, 3, …
+$ slurry_volume         <dbl> 22.5, 15.0, 16.0, 15.0, 25.0, 21.5, 22.5, 12.5, …
+$ slurry_notes          <chr> "slightly clumpy, homogenized", NA, NA, "slightl…
+$ coral_num             <dbl> 100, 101, 102, 103, 104, 105, 106, 107, 108, 109…
+$ dry_weight            <dbl> 14.6566, 12.2189, 6.8018, 14.4645, 12.7378, 12.4…
+$ dip_weight            <dbl> 15.4103, 12.9053, 7.2235, 15.2006, 13.5195, 13.1…
+$ wax_weight            <dbl> 0.7537, 0.6864, 0.4217, 0.7361, 0.7817, 0.6916, …
+$ surface_area          <dbl> 29.78693, 27.18006, 16.92691, 29.10519, 30.87151…
+$ protein_analysis_date <chr> "10/25/2022", "10/25/2022", "10/25/2022", "10/25…
+$ protein_absorbance    <dbl> 0.4230000, 0.4923333, 0.3423333, 0.6336667, 0.41…
+$ protein_absorbance_se <dbl> 0.014742230, 0.002403701, 0.002666667, 0.0074236…
+$ protein_mg_ml         <dbl> 0.8296667, 0.9713333, 0.6643333, 1.2616667, 0.81…
+$ protein_se            <dbl> 0.030300348, 0.005044249, 0.005666667, 0.0155062…
+$ carb_analysis_date    <chr> "10/28/2022", "10/28/2022", "10/28/2022", "10/28…
+$ carb_absorbance       <dbl> 0.4536667, 0.4713333, 0.3550000, 0.5923333, 0.32…
+$ carb_absorbance_se    <dbl> 0.000881917, 0.001452966, 0.002081666, 0.0090246…
+$ carb_mg_ml            <dbl> 0.13900000, 0.14433333, 0.10966667, 0.18066667, …
+$ carb_se               <dbl> 0.000000000, 0.000333333, 0.000666667, 0.0029059…
+$ avg_num_Zoox_cells    <dbl> 64.20833, 60.33333, 67.33333, 75.50000, 56.76923…
+$ num_Zoox_cells_se     <dbl> 1.868871, 2.300637, 7.918461, 2.175971, 1.961664…
+$ burned_pan            <dbl> 1.0900, 1.0785, 1.1174, 1.0922, 1.0723, 1.0851, …
+$ burned_pan_dry_res    <dbl> 1.1430, 1.1241, 1.1675, 1.1464, 1.1243, 1.1388, …
+$ dry_tissue            <dbl> 0.0530, 0.0456, 0.0501, 0.0542, 0.0520, 0.0537, …
+$ burned_pan_burned_res <dbl> 1.1265, 1.1092, 1.1520, 1.1284, 1.1081, 1.1208, …
+$ afdw_g_ml             <dbl> 0.0165, 0.0149, 0.0155, 0.0180, 0.0162, 0.0180, …
+$ protein_mg_cm2        <dbl> 0.6267011, 0.5360547, 0.6279548, 0.6502276, 0.65…
+$ carb_mg_cm2           <dbl> 0.1049957, 0.0796540, 0.1036614, 0.0931105, 0.08…
+$ zooxDensity           <dbl> 642083.3, 603333.3, 673333.3, 755000.0, 567692.3…
+$ zoox_cells_cm2        <dbl> 485007.2, 332964.6, 636461.9, 389105.8, 459721.9…
+$ afdw_mg_cm2           <dbl> 12.463520, 8.222939, 14.651227, 9.276695, 13.118…
+$ protein_mg_cm2_se     <dbl> 0.0228878, 0.0027800, 0.0053600, 0.0079900, 0.05…
+$ carb_mg_cm2_se        <dbl> 0.000000, 0.000184, 0.000630, 0.001500, 0.000973…
+$ zooxDensity_se        <dbl> 18688.71, 23006.37, 79184.61, 21759.71, 19616.64…
+$ zoox_cells_cm2_se     <dbl> 14116.794, 12696.641, 74848.496, 11214.342, 1588…
+$ amount_treatment      <dbl> 1, 6, 6, 6, 6, 6, 6, 1, 1, 3, 3, 3, 3, 3, 3, 1, …
+Rows: 53
+Columns: 46
+$ coral_id                     <chr> "POC100", "POC101", "POC102", "POC103", "…
+$ slurry_date                  <chr> "6/22/2021", "6/22/2021", "6/22/2021", "6…
+$ nub                          <dbl> 3, 2, 3, 3, 2, 2, 3, 3, 1, 1, 2, 3, 2, 2,…
+$ slurry_volume                <dbl> 22.5, 15.0, 16.0, 15.0, 25.0, 21.5, 22.5,…
+$ slurry_notes                 <chr> "slightly clumpy, homogenized", NA, NA, "…
+$ coral_num                    <dbl> 100, 101, 102, 103, 104, 105, 106, 107, 1…
+$ dry_weight                   <dbl> 14.6566, 12.2189, 6.8018, 14.4645, 12.737…
+$ dip_weight                   <dbl> 15.4103, 12.9053, 7.2235, 15.2006, 13.519…
+$ wax_weight                   <dbl> 0.7537, 0.6864, 0.4217, 0.7361, 0.7817, 0…
+$ surface_area                 <dbl> 29.78693, 27.18006, 16.92691, 29.10519, 3…
+$ protein_analysis_date        <chr> "10/25/2022", "10/25/2022", "10/25/2022",…
+$ protein_absorbance           <dbl> 0.4230000, 0.4923333, 0.3423333, 0.633666…
+$ protein_absorbance_se        <dbl> 0.014742230, 0.002403701, 0.002666667, 0.…
+$ protein_mg_ml                <dbl> 0.8296667, 0.9713333, 0.6643333, 1.261666…
+$ protein_se                   <dbl> 0.030300348, 0.005044249, 0.005666667, 0.…
+$ carb_analysis_date           <chr> "10/28/2022", "10/28/2022", "10/28/2022",…
+$ carb_absorbance              <dbl> 0.4536667, 0.4713333, 0.3550000, 0.592333…
+$ carb_absorbance_se           <dbl> 0.000881917, 0.001452966, 0.002081666, 0.…
+$ carb_mg_ml                   <dbl> 0.13900000, 0.14433333, 0.10966667, 0.180…
+$ carb_se                      <dbl> 0.000000000, 0.000333333, 0.000666667, 0.…
+$ avg_num_Zoox_cells           <dbl> 64.20833, 60.33333, 67.33333, 75.50000, 5…
+$ num_Zoox_cells_se            <dbl> 1.868871, 2.300637, 7.918461, 2.175971, 1…
+$ burned_pan                   <dbl> 1.0900, 1.0785, 1.1174, 1.0922, 1.0723, 1…
+$ burned_pan_dry_res           <dbl> 1.1430, 1.1241, 1.1675, 1.1464, 1.1243, 1…
+$ dry_tissue                   <dbl> 0.0530, 0.0456, 0.0501, 0.0542, 0.0520, 0…
+$ burned_pan_burned_res        <dbl> 1.1265, 1.1092, 1.1520, 1.1284, 1.1081, 1…
+$ afdw_g_ml                    <dbl> 0.0165, 0.0149, 0.0155, 0.0180, 0.0162, 0…
+$ protein_mg_cm2               <dbl> 0.6267011, 0.5360547, 0.6279548, 0.650227…
+$ carb_mg_cm2                  <dbl> 0.1049957, 0.0796540, 0.1036614, 0.093110…
+$ zooxDensity                  <dbl> 642083.3, 603333.3, 673333.3, 755000.0, 5…
+$ zoox_cells_cm2               <dbl> 485007.2, 332964.6, 636461.9, 389105.8, 4…
+$ afdw_mg_cm2                  <dbl> 12.463520, 8.222939, 14.651227, 9.276695,…
+$ protein_mg_cm2_se            <dbl> 0.0228878, 0.0027800, 0.0053600, 0.007990…
+$ carb_mg_cm2_se               <dbl> 0.000000, 0.000184, 0.000630, 0.001500, 0…
+$ zooxDensity_se               <dbl> 18688.71, 23006.37, 79184.61, 21759.71, 1…
+$ zoox_cells_cm2_se            <dbl> 14116.794, 12696.641, 74848.496, 11214.34…
+$ amount_treatment             <dbl> 1, 6, 6, 6, 6, 6, 6, 1, 1, 3, 3, 3, 3, 3,…
+$ treatment                    <fct> NA, 6, 6, 6, NA, 6, 6, 1, 1, 3, NA, 3, 3,…
+$ reef                         <chr> NA, "Reef_3-5", "Reef_3-5", "Reef_3-5", N…
+$ percent_alive                <dbl> NA, 0.90, 0.90, 1.00, NA, 0.95, 0.80, 1.0…
+$ delta_surface_area           <dbl> NA, 713.3140, 275.6818, 836.2119, NA, 370…
+$ delta_volume                 <dbl> NA, 987.2952, 956.4721, 1944.3798, NA, 16…
+$ delta_max_height             <dbl> NA, 2.24169772, 1.09808114, 2.74046929, N…
+$ delta_interstitial           <dbl> NA, 1081.82978, -133.13969, 1001.38582, N…
+$ size_corrected_volume_growth <dbl> NA, 0.6541564, 0.5722867, 1.1318676, NA, …
+$ growth_vol_b                 <dbl> NA, 17.30812, 16.73449, 23.50303, NA, 22.…
+Rows: 53
+Columns: 6
+$ coral_id                     <chr> "POC100", "POC101", "POC102", "POC103", "…
+$ size_corrected_volume_growth <dbl> NA, 0.6541564, 0.5722867, 1.1318676, NA, …
+$ protein_mg_cm2               <dbl> 0.6267011, 0.5360547, 0.6279548, 0.650227…
+$ carb_mg_cm2                  <dbl> 0.1049957, 0.0796540, 0.1036614, 0.093110…
+$ zoox_cells_cm2               <dbl> 485007.2, 332964.6, 636461.9, 389105.8, 4…
+$ afdw_mg_cm2                  <dbl> 12.463520, 8.222939, 14.651227, 9.276695,…
+✗ ERROR in 9.coral-physio.R : Cannot open file for writing:
+* '/Users/adrianstiermbp2023/MRB_Coral_Amount_Analysis/output/figures_mrb/physio/merged_physio_growth.csv' 
+
+-----------------------------------------------------------------------
+Running: 9coral-cafi-condition.R 
+-----------------------------------------------------------------------
+
+--- RDA Results (Condition ~ Community PCoA1–4) ---
+Permutation test for rda under reduced model
+Permutation: free
+Number of permutations: 999
+
+Model: rda(formula = as.matrix(cond_mat) ~ PCoA1 + PCoA2 + PCoA3 + PCoA4, data = df_comm_scores, scale = TRUE)
+         Df Variance      F Pr(>F)   
+Model     4   1.2813 2.6476  0.002 **
+Residual 39   4.7187                 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Permutation test for rda under reduced model
+Forward tests for axes
+Permutation: free
+Number of permutations: 999
+
+Model: rda(formula = as.matrix(cond_mat) ~ PCoA1 + PCoA2 + PCoA3 + PCoA4, data = df_comm_scores, scale = TRUE)
+         Df Variance      F Pr(>F)   
+RDA1      1   0.9509 7.8591  0.002 **
+RDA2      1   0.3052 2.5225  0.268   
+RDA3      1   0.0228 0.1884  1.000   
+RDA4      1   0.0025 0.0204          
+Residual 39   4.7187                 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Adjusted R² = 0.133 
+✗ ERROR in 9coral-cafi-condition.R : In argument: `out = purrr::pmap(...)`. 
+
+-----------------------------------------------------------------------
+Running: 11.nmds_permanova_cafi.R 
+-----------------------------------------------------------------------
+Run 0 stress 0.2393208 
+Run 1 stress 0.2574345 
+Run 2 stress 0.2579359 
+Run 3 stress 0.2657579 
+Run 4 stress 0.2545314 
+Run 5 stress 0.2473973 
+Run 6 stress 0.2568397 
+Run 7 stress 0.2443162 
+Run 8 stress 0.2557837 
+Run 9 stress 0.2528774 
+Run 10 stress 0.2396965 
+... Procrustes: rmse 0.02630845  max resid 0.1159175 
+Run 11 stress 0.259234 
+Run 12 stress 0.2522568 
+Run 13 stress 0.2438261 
+Run 14 stress 0.2581435 
+Run 15 stress 0.2520251 
+Run 16 stress 0.2606255 
+Run 17 stress 0.2590451 
+Run 18 stress 0.2552242 
+Run 19 stress 0.2488557 
+Run 20 stress 0.2637127 
+Run 21 stress 0.2447705 
+Run 22 stress 0.2474184 
+Run 23 stress 0.2540996 
+Run 24 stress 0.2618333 
+Run 25 stress 0.2498847 
+Run 26 stress 0.2580805 
+Run 27 stress 0.26857 
+Run 28 stress 0.2612504 
+Run 29 stress 0.2534387 
+Run 30 stress 0.2541 
+Run 31 stress 0.277089 
+Run 32 stress 0.2550917 
+Run 33 stress 0.2452618 
+Run 34 stress 0.2392302 
+... New best solution
+... Procrustes: rmse 0.01145601  max resid 0.05774587 
+Run 35 stress 0.2397441 
+Run 36 stress 0.2448073 
+Run 37 stress 0.2585169 
+Run 38 stress 0.2703329 
+Run 39 stress 0.2537876 
+Run 40 stress 0.2556416 
+Run 41 stress 0.2565796 
+Run 42 stress 0.2418323 
+Run 43 stress 0.2480181 
+Run 44 stress 0.2627093 
+Run 45 stress 0.2614926 
+Run 46 stress 0.2532353 
+Run 47 stress 0.2553051 
+Run 48 stress 0.2543698 
+Run 49 stress 0.2438342 
+Run 50 stress 0.2625544 
+Run 51 stress 0.239356 
+... Procrustes: rmse 0.0105008  max resid 0.05763059 
+Run 52 stress 0.241891 
+Run 53 stress 0.2504686 
+Run 54 stress 0.2455391 
+Run 55 stress 0.2565744 
+Run 56 stress 0.2607015 
+Run 57 stress 0.2459073 
+Run 58 stress 0.2574588 
+Run 59 stress 0.2582559 
+Run 60 stress 0.2512661 
+Run 61 stress 0.2425927 
+Run 62 stress 0.2547054 
+Run 63 stress 0.2397441 
+Run 64 stress 0.2396965 
+... Procrustes: rmse 0.02428414  max resid 0.1166501 
+Run 65 stress 0.4008007 
+Run 66 stress 0.2438342 
+Run 67 stress 0.2489346 
+Run 68 stress 0.2475599 
+Run 69 stress 0.2497362 
+Run 70 stress 0.2521083 
+Run 71 stress 0.2416085 
+Run 72 stress 0.2573609 
+Run 73 stress 0.2614885 
+Run 74 stress 0.258195 
+Run 75 stress 0.2584164 
+Run 76 stress 0.2615642 
+Run 77 stress 0.2604304 
+Run 78 stress 0.2605869 
+Run 79 stress 0.2464051 
+Run 80 stress 0.2581446 
+Run 81 stress 0.2599829 
+Run 82 stress 0.2563542 
+Run 83 stress 0.2460869 
+Run 84 stress 0.2394524 
+... Procrustes: rmse 0.01088908  max resid 0.05351036 
+Run 85 stress 0.2552706 
+Run 86 stress 0.2549951 
+Run 87 stress 0.2511929 
+Run 88 stress 0.244617 
+Run 89 stress 0.2656368 
+Run 90 stress 0.2605704 
+Run 91 stress 0.2506071 
+Run 92 stress 0.2564657 
+Run 93 stress 0.2597188 
+Run 94 stress 0.2439367 
+Run 95 stress 0.2601066 
+Run 96 stress 0.2618206 
+Run 97 stress 0.2420579 
+Run 98 stress 0.2553805 
+Run 99 stress 0.2416073 
+Run 100 stress 0.2515396 
+*** Best solution was not repeated -- monoMDS stopping criteria:
+     3: no. of iterations >= maxit
+    96: stress ratio > sratmax
+     1: scale factor of the gradient < sfgrmin
+Run 0 stress 0.2639325 
+Run 1 stress 0.2799069 
+Run 2 stress 0.2620067 
+... New best solution
+... Procrustes: rmse 0.08414572  max resid 0.3042237 
+Run 3 stress 0.2634528 
+Run 4 stress 0.2766068 
+Run 5 stress 0.2640172 
+Run 6 stress 0.2694261 
+Run 7 stress 0.2665829 
+Run 8 stress 0.2669736 
+Run 9 stress 0.2846045 
+Run 10 stress 0.2678801 
+Run 11 stress 0.2731638 
+Run 12 stress 0.2739776 
+Run 13 stress 0.256335 
+... New best solution
+... Procrustes: rmse 0.06121938  max resid 0.2095769 
+Run 14 stress 0.2681995 
+Run 15 stress 0.2598872 
+Run 16 stress 0.2718332 
+Run 17 stress 0.2614392 
+Run 18 stress 0.2578559 
+Run 19 stress 0.2638596 
+Run 20 stress 0.2776915 
+Run 21 stress 0.261836 
+Run 22 stress 0.2773255 
+Run 23 stress 0.2775321 
+Run 24 stress 0.2677823 
+Run 25 stress 0.2687346 
+Run 26 stress 0.2723295 
+Run 27 stress 0.2758015 
+Run 28 stress 0.2718287 
+Run 29 stress 0.2630335 
+Run 30 stress 0.2687439 
+Run 31 stress 0.2653657 
+Run 32 stress 0.2658578 
+Run 33 stress 0.2577709 
+Run 34 stress 0.2614391 
+Run 35 stress 0.266835 
+Run 36 stress 0.2713168 
+Run 37 stress 0.2590178 
+Run 38 stress 0.2643852 
+Run 39 stress 0.2716993 
+Run 40 stress 0.2745956 
+Run 41 stress 0.2723071 
+Run 42 stress 0.2677858 
+Run 43 stress 0.2598868 
+Run 44 stress 0.2571702 
+Run 45 stress 0.2711241 
+Run 46 stress 0.2762107 
+Run 47 stress 0.2651576 
+Run 48 stress 0.2597952 
+Run 49 stress 0.2746078 
+Run 50 stress 0.266802 
+Run 51 stress 0.2688641 
+Run 52 stress 0.2593894 
+Run 53 stress 0.2675392 
+Run 54 stress 0.2584299 
+Run 55 stress 0.2662756 
+Run 56 stress 0.2652364 
+Run 57 stress 0.2851415 
+Run 58 stress 0.2826534 
+Run 59 stress 0.2717117 
+Run 60 stress 0.2823855 
+Run 61 stress 0.2668844 
+Run 62 stress 0.2681504 
+Run 63 stress 0.2748785 
+Run 64 stress 0.261565 
+Run 65 stress 0.2683461 
+Run 66 stress 0.2712985 
+Run 67 stress 0.2714124 
+Run 68 stress 0.2569041 
+Run 69 stress 0.2695179 
+Run 70 stress 0.2714825 
+Run 71 stress 0.2559122 
+... New best solution
+... Procrustes: rmse 0.03772871  max resid 0.1472594 
+Run 72 stress 0.2834697 
+Run 73 stress 0.2737337 
+Run 74 stress 0.266779 
+Run 75 stress 0.2603934 
+Run 76 stress 0.2681521 
+Run 77 stress 0.2688009 
+Run 78 stress 0.2673837 
+Run 79 stress 0.2697283 
+Run 80 stress 0.2683936 
+Run 81 stress 0.2703195 
+Run 82 stress 0.2669957 
+Run 83 stress 0.265228 
+Run 84 stress 0.2764035 
+Run 85 stress 0.2679673 
+Run 86 stress 0.2663332 
+Run 87 stress 0.2875905 
+Run 88 stress 0.2700721 
+Run 89 stress 0.2731402 
+Run 90 stress 0.2609394 
+Run 91 stress 0.2697708 
+Run 92 stress 0.2571782 
+Run 93 stress 0.2630954 
+Run 94 stress 0.2615498 
+Run 95 stress 0.2691372 
+Run 96 stress 0.2660946 
+Run 97 stress 0.2622993 
+Run 98 stress 0.2674808 
+Run 99 stress 0.2753934 
+Run 100 stress 0.266721 
+*** Best solution was not repeated -- monoMDS stopping criteria:
+     1: no. of iterations >= maxit
+    99: stress ratio > sratmax
+Run 0 stress 0.2139147 
+Run 1 stress 0.2337694 
+Run 2 stress 0.2295717 
+Run 3 stress 0.2332947 
+Run 4 stress 0.2145357 
+Run 5 stress 0.2137821 
+... New best solution
+... Procrustes: rmse 0.06764022  max resid 0.3174657 
+Run 6 stress 0.2131324 
+... New best solution
+... Procrustes: rmse 0.06750473  max resid 0.2127836 
+Run 7 stress 0.2276767 
+Run 8 stress 0.2142938 
+Run 9 stress 0.2176383 
+Run 10 stress 0.4007957 
+Run 11 stress 0.2123322 
+... New best solution
+... Procrustes: rmse 0.1115904  max resid 0.3209267 
+Run 12 stress 0.2150076 
+Run 13 stress 0.2137876 
+Run 14 stress 0.2299543 
+Run 15 stress 0.2216814 
+Run 16 stress 0.2118432 
+... New best solution
+... Procrustes: rmse 0.05375473  max resid 0.1720705 
+Run 17 stress 0.2159032 
+Run 18 stress 0.2163823 
+Run 19 stress 0.2138684 
+Run 20 stress 0.2318808 
+Run 21 stress 0.2230439 
+Run 22 stress 0.2133136 
+Run 23 stress 0.2241467 
+Run 24 stress 0.2218351 
+Run 25 stress 0.2182485 
+Run 26 stress 0.2148001 
+Run 27 stress 0.2247955 
+Run 28 stress 0.219629 
+Run 29 stress 0.2175281 
+Run 30 stress 0.2280786 
+Run 31 stress 0.2473838 
+Run 32 stress 0.2214988 
+Run 33 stress 0.2308117 
+Run 34 stress 0.2318085 
+Run 35 stress 0.2345975 
+Run 36 stress 0.217405 
+Run 37 stress 0.2212936 
+Run 38 stress 0.2201277 
+Run 39 stress 0.233377 
+Run 40 stress 0.2121666 
+... Procrustes: rmse 0.03663667  max resid 0.1245002 
+Run 41 stress 0.2141318 
+Run 42 stress 0.2125229 
+Run 43 stress 0.2177521 
+Run 44 stress 0.2218379 
+Run 45 stress 0.2168384 
+Run 46 stress 0.2119589 
+... Procrustes: rmse 0.06336231  max resid 0.259678 
+Run 47 stress 0.2241446 
+Run 48 stress 0.221588 
+Run 49 stress 0.232881 
+Run 50 stress 0.2176815 
+Run 51 stress 0.2171157 
+Run 52 stress 0.2420918 
+Run 53 stress 0.2136877 
+Run 54 stress 0.2207405 
+Run 55 stress 0.2139051 
+Run 56 stress 0.2205798 
+Run 57 stress 0.2225245 
+Run 58 stress 0.2319267 
+Run 59 stress 0.2254183 
+Run 60 stress 0.2232242 
+Run 61 stress 0.2247537 
+Run 62 stress 0.2105751 
+... New best solution
+... Procrustes: rmse 0.0468939  max resid 0.1350249 
+Run 63 stress 0.2263013 
+Run 64 stress 0.2331902 
+Run 65 stress 0.2153272 
+Run 66 stress 0.2238039 
+Run 67 stress 0.2220991 
+Run 68 stress 0.2156188 
+Run 69 stress 0.2114939 
+Run 70 stress 0.2215152 
+Run 71 stress 0.2241538 
+Run 72 stress 0.2125242 
+Run 73 stress 0.2243985 
+Run 74 stress 0.2162259 
+Run 75 stress 0.2217989 
+Run 76 stress 0.2256392 
+Run 77 stress 0.2225981 
+Run 78 stress 0.2146169 
+Run 79 stress 0.2331385 
+Run 80 stress 0.2128876 
+Run 81 stress 0.2201129 
+Run 82 stress 0.2186615 
+Run 83 stress 0.2173201 
+Run 84 stress 0.2304412 
+Run 85 stress 0.2108754 
+... Procrustes: rmse 0.100827  max resid 0.3746532 
+Run 86 stress 0.234643 
+Run 87 stress 0.2218957 
+Run 88 stress 0.2154745 
+Run 89 stress 0.2207257 
+Run 90 stress 0.2236866 
+Run 91 stress 0.223698 
+Run 92 stress 0.2213532 
+Run 93 stress 0.226918 
+Run 94 stress 0.2218467 
+Run 95 stress 0.214457 
+Run 96 stress 0.2207594 
+Run 97 stress 0.2123769 
+Run 98 stress 0.221538 
+Run 99 stress 0.2261698 
+Run 100 stress 0.2241005 
+*** Best solution was not repeated -- monoMDS stopping criteria:
+    25: no. of iterations >= maxit
+    75: stress ratio > sratmax
+✓ Completed: 11.nmds_permanova_cafi.R 
+
+-----------------------------------------------------------------------
+Running: 12.SLOSS.R 
+-----------------------------------------------------------------------
+✗ ERROR in 12.SLOSS.R : cannot open the connection 
+
+-----------------------------------------------------------------------
+Running: generate_publication_figures.R 
+-----------------------------------------------------------------------
+
+=======================================================================
+  GENERATING PUBLICATION FIGURES FOR STIER ET AL. CAFI 2025
+=======================================================================
+
+Loading data...
+✓ Data loaded successfully
+
+Generating Figure 1: Community responses to coral number...
+✓ Figure 1 saved
+
+Generating Figure 2: Species-specific abundance responses...
+✗ ERROR in generate_publication_figures.R : unused arguments (reef = reef, treatment) 
+
+=======================================================================
+Analysis Pipeline Complete
+Finished: 2025-10-21 15:47:10.208487 
+=======================================================================
