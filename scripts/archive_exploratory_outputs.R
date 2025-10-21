@@ -20,39 +20,18 @@ library(cli)
 # ==============================================================================
 
 manuscript_figures <- c(
-  # Main text figures
-  "three_panel_community_summary",       # Fig 1: Abundance, richness, rarefied
-  "community_abundance_plot",            # Fig 1 component
-  "species_richness",                    # Fig 1 component
-  "rarefied_richness",                   # Fig 1 component
-
-  "species_observed_vs_expected",        # Fig 2: Species scaling deviations
-  "top30_observed_vs_expected_all",      # Fig 2: Top 30 species
-
-  "NMDS_bray",                           # Fig 3: NMDS ordination
-  "NMDS_gower",                          # Fig 3: Alternative distance
-
-  "pc1_loadings_and_scores_paired",      # Fig 4: Coral PC1
-  "pca_scores_by_treatment",             # Fig 4: Treatment effects
-
-  "PCA_commPC1_vs_condPC1_oriented",     # Fig 5: CAFI PC1 vs Coral PC1
-  "reef_level_PC1_scatter_by_treatment", # Fig 5: Reef-level patterns
-
-  "PC1_loadings_COMMUNITY",              # Fig 6: CAFI species loadings
-  "species_performance_corr_heatmap_sqrt", # Fig 6: Species correlations
-
-  # Supplementary figures
-  "physio_by_treatment",                 # Fig S1: Trait distributions
-  "univariate_metric_by_treatment",      # Fig S1: Alternative version
-  "species_performance_corr_heatmap_sqrt_byGroup" # Table S2: Full heatmap
+  # Main text figures (final publication-ready names)
+  "Figure1",                             # Fig 1: Abundance, richness, rarefied
+  "Figure2",                             # Fig 2: Species scaling deviations
+  "Figure3",                             # Fig 3: NMDS ordination
+  "Figure4",                             # Fig 4: Coral PC1
+  "FigureS1"                             # Fig S1: Trait distributions
 )
 
 manuscript_tables <- c(
-  # Supplementary tables
-  "univariate_anova_treatment_effects",  # Table S1: Treatment effects
-  "treatment_effect_only_anova",         # Table S1: Simplified version
-  "univariate_lmm_treatment_effects",    # Table S1: Mixed model version
-  "species_performance_corr_heatmap"     # Table S2: Correlation data
+  # Supplementary tables (final publication-ready names)
+  "TableS1_treatment_effects",           # Table S1: Treatment effects
+  "TableS2_species_correlations"         # Table S2: Species-coral correlations
 )
 
 # ==============================================================================
