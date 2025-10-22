@@ -30,14 +30,15 @@ MRB_Coral_Amount_Analysis/
 ├── data/                    # Raw experimental data
 │   └── MRB Amount/          # CAFI, coral growth, physiology
 ├── scripts/                 # Analysis scripts (run in order)
-│   ├── 01_cafi_abundance_richness.R    → Figure 1, Figure 2
-│   ├── 02_community_composition.R       → Figure 3
-│   ├── 03_coral_performance.R           → Figure 4, Figure S1, Table S1
-│   ├── 04_cafi_coral_integration.R      → Figure 5, Figure 6, Table S2
-│   └── run_manuscript_analyses.R        → Master script (runs all)
+│   ├── 01_cafi_abundance_richness.R     → Statistics for abundance/richness
+│   ├── 02_community_composition.R        → NMDS, PERMANOVA statistics
+│   ├── 03_coral_performance.R            → Coral growth/physiology PCA
+│   ├── 04_cafi_coral_integration.R       → CAFI-coral relationship stats
+│   ├── 05_generate_publication_figures.R → Publication-quality figures
+│   └── run_manuscript_analyses.R         → Master script (runs all)
 ├── output/
-│   ├── figures/             # Manuscript figures
-│   └── tables/              # Results tables
+│   ├── figures/             # Manuscript figures (Figure 1-6, S1)
+│   └── tables/              # Results tables (Table S1-S2)
 ├── docs/                    # Documentation
 │   ├── DATA_DICTIONARY.md
 │   └── ANALYSIS_WORKFLOW.md
@@ -66,18 +67,21 @@ install.packages(c("tidyverse", "vegan", "lme4", "lmerTest", "MASS",
 
 ### Run All Analyses
 
-**Option 1: Master script (recommended)**
+**Option 1: Master script + publication figures (recommended)**
 ```r
-source("scripts/run_manuscript_analyses.R")
+source("scripts/run_manuscript_analyses.R")       # Run statistical analyses (~40 sec)
+source("scripts/05_generate_publication_figures.R")  # Generate publication figures (~30 sec)
 ```
 
-**Option 2: Individual scripts**
+**Option 2: Individual analysis scripts**
 ```r
-source("scripts/01_cafi_abundance_richness.R")  # ~2 min
-source("scripts/02_community_composition.R")    # ~1 min
-source("scripts/03_coral_performance.R")        # ~1 min
-source("scripts/04_cafi_coral_integration.R")   # ~1 min
+source("scripts/01_cafi_abundance_richness.R")  # Abundance/richness statistics
+source("scripts/02_community_composition.R")    # NMDS & PERMANOVA
+source("scripts/03_coral_performance.R")        # Coral performance PCA
+source("scripts/04_cafi_coral_integration.R")   # CAFI-coral relationships
 ```
+
+**Note:** Scripts 01-04 generate statistics and basic figures. Script 05 creates publication-quality visualizations with proper formatting, colors, and layouts matching the manuscript.
 
 **Total runtime:** ~5 minutes
 
