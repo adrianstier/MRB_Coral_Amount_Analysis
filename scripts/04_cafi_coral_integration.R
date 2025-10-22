@@ -69,14 +69,17 @@ metadata <- read_csv(
   here("data/MRB Amount/coral_id_position_treatment.csv"),
   show_col_types = FALSE
 ) %>%
-  select(coral_id, treatment, reef_id) %>%
-  mutate(treatment = factor(treatment, levels = c("1", "3", "6")))
+  mutate(
+    reef_id = str_extract(position, "^[0-9]-[0-9]+"),  # Extract reef ID from position
+    treatment = factor(treatment, levels = c("1", "3", "6"))
+  ) %>%
+  dplyr::select(coral_id, treatment, reef_id)
 
 # Coral performance PCA scores (from script 03)
 if (file.exists(here("output/tables/coral_performance_pca_scores.csv"))) {
   coral_pca <- read_csv(here("output/tables/coral_performance_pca_scores.csv"),
                        show_col_types = FALSE) %>%
-    select(coral_id, coral_PC1 = PC1)
+    dplyr::select(coral_id, coral_PC1 = PC1)
 } else {
   stop("Run 03_coral_performance.R first to generate PCA scores")
 }
@@ -86,20 +89,37 @@ physio <- read_csv(
   here("data/MRB Amount/1. amount_master_phys_data_v5.csv"),
   show_col_types = FALSE
 ) %>%
-  select(coral_id, protein_mg_cm2, carb_mg_cm2, zoox_cells_cm2, afdw_mg_cm2)
+  dplyr::select(coral_id, protein_mg_cm2, carb_mg_cm2, zoox_cells_cm2, afdw_mg_cm2)
 
 # Growth data
+# Note: Use Version 1 and closed models (standard measurements)
 coral_2019 <- read_csv(
   here("data/MRB Amount/MRB_2019_200K_mesh_measure.csv"),
   show_col_types = FALSE
 ) %>%
-  select(coral_id, volume_cm3_2019, surface_area_cm2_2019)
+  filter(Version == 1, Issues_with_model == "no") %>%
+  mutate(
+    # Extract coral_id from Chunk column: "1-1 (FE-POC61)" -> "FE-POC61"
+    coral_id = str_extract(Chunk, "(?<=\\()FE-POC[0-9]+(?=\\))")
+  ) %>%
+  # Keep only closed models (remove duplicates)
+  filter(str_detect(Model, "_closed_")) %>%
+  dplyr::select(coral_id, volume_cm3_2019 = `Volume (cm^3)`,
+         surface_area_cm2_2019 = `Surface Area (cm^2)`)
 
 coral_2021 <- read_csv(
   here("data/MRB Amount/MRB_May_2021_200K_mesh_measure.csv"),
   show_col_types = FALSE
 ) %>%
-  select(coral_id, volume_cm3_2021)
+  mutate(
+    # Extract coral_id from Chunk column
+    coral_id = str_extract(Chunk, "(?<=\\()FE-POC[0-9]+(?=\\))")
+  ) %>%
+  # Keep only closed models (remove duplicates)
+  filter(str_detect(Model, "_closed_")) %>%
+  # Remove exact duplicates
+  distinct(coral_id, .keep_all = TRUE) %>%
+  dplyr::select(coral_id, volume_cm3_2021 = `Volume (cm^3)`)
 
 growth_data <- coral_2019 %>%
   left_join(coral_2021, by = "coral_id") %>%
@@ -108,7 +128,7 @@ growth_data <- coral_2019 %>%
     size_corrected_growth = residuals(lm(delta_volume ~ surface_area_cm2_2019,
                                         data = ., na.action = na.exclude))
   ) %>%
-  select(coral_id, size_corrected_growth)
+  dplyr::select(coral_id, size_corrected_growth)
 
 # Aggregate CAFI to coral level
 cafi_data <- cafi_raw %>%
@@ -156,7 +176,7 @@ cat("  - PC1:", round(variance_exp[1], 1), "% variance\n\n")
 # Extract scores
 cafi_pca_scores <- as.data.frame(cafi_pca$x) %>%
   rownames_to_column("coral_id") %>%
-  select(coral_id, cafi_PC1 = PC1) %>%
+  dplyr::select(coral_id, cafi_PC1 = PC1) %>%
   left_join(metadata, by = "coral_id")
 
 # Extract loadings
@@ -169,8 +189,8 @@ cafi_loadings <- as.data.frame(cafi_pca$rotation[, 1:2]) %>%
 cat("Integrating CAFI and coral performance...\n")
 
 integrated_data <- cafi_pca_scores %>%
-  inner_join(coral_pca, by = "coral_id") %>%
-  inner_join(metadata, by = "coral_id")
+  inner_join(coral_pca, by = "coral_id")
+  # Note: cafi_pca_scores already has treatment and reef_id from metadata join above
 
 cat("✓", nrow(integrated_data), "corals with both CAFI and performance data\n\n")
 
@@ -275,7 +295,7 @@ top_species <- cor_results %>%
 
 # Prepare data for heatmap
 cor_matrix <- top_species %>%
-  select(species, protein, carbohydrate, zooxanthellae, tissue_biomass, growth) %>%
+  dplyr::select(species, protein, carbohydrate, zooxanthellae, tissue_biomass, growth) %>%
   column_to_rownames("species") %>%
   as.matrix()
 

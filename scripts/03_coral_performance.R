@@ -64,31 +64,49 @@ metadata <- read_csv(
   here("data/MRB Amount/coral_id_position_treatment.csv"),
   show_col_types = FALSE
 ) %>%
-  select(coral_id, treatment, position, reef_id) %>%
-  mutate(treatment = factor(treatment, levels = c("1", "3", "6")))
+  mutate(
+    reef_id = str_extract(position, "^[0-9]-[0-9]+"),  # Extract reef ID from position
+    treatment = factor(treatment, levels = c("1", "3", "6"))
+  ) %>%
+  dplyr::select(coral_id, treatment, position, reef_id)
 
 # Photogrammetry data (2019 and 2021)
+# Note: Use Version 1 and closed models (standard measurements)
 coral_2019 <- read_csv(
   here("data/MRB Amount/MRB_2019_200K_mesh_measure.csv"),
   show_col_types = FALSE
 ) %>%
-  select(coral_id, volume_cm3_2019 = volume_cm3,
-         surface_area_cm2_2019 = surface_area_cm2)
+  filter(Version == 1, Issues_with_model == "no") %>%
+  mutate(
+    # Extract coral_id from Chunk column: "1-1 (FE-POC61)" -> "FE-POC61"
+    coral_id = str_extract(Chunk, "(?<=\\()FE-POC[0-9]+(?=\\))")
+  ) %>%
+  # Keep only closed models (remove duplicates)
+  filter(str_detect(Model, "_closed_")) %>%
+  dplyr::select(coral_id, volume_cm3_2019 = `Volume (cm^3)`,
+         surface_area_cm2_2019 = `Surface Area (cm^2)`)
 
 coral_2021 <- read_csv(
   here("data/MRB Amount/MRB_May_2021_200K_mesh_measure.csv"),
   show_col_types = FALSE
 ) %>%
-  select(coral_id, volume_cm3_2021 = volume_cm3,
-         surface_area_cm2_2021 = surface_area_cm2,
-         live_coral_cover = percent_live_cm2_coral)
+  mutate(
+    # Extract coral_id from Chunk column
+    coral_id = str_extract(Chunk, "(?<=\\()FE-POC[0-9]+(?=\\))")
+  ) %>%
+  # Keep only closed models (remove duplicates)
+  filter(str_detect(Model, "_closed_")) %>%
+  # Remove exact duplicates
+  distinct(coral_id, .keep_all = TRUE) %>%
+  dplyr::select(coral_id, volume_cm3_2021 = `Volume (cm^3)`,
+         surface_area_cm2_2021 = `Surface Area (cm^2)`)
 
 # Physiology data
 physio_raw <- read_csv(
   here("data/MRB Amount/1. amount_master_phys_data_v5.csv"),
   show_col_types = FALSE
 ) %>%
-  select(coral_id, protein_mg_cm2, carb_mg_cm2, zoox_cells_cm2, afdw_mg_cm2)
+  dplyr::select(coral_id, protein_mg_cm2, carb_mg_cm2, zoox_cells_cm2, afdw_mg_cm2)
 
 # Combine all coral data
 coral_data <- metadata %>%
@@ -181,7 +199,7 @@ pca_vars <- c("protein_mg_cm2", "carb_mg_cm2", "zoox_cells_cm2",
               "afdw_mg_cm2", "size_corrected_growth")
 
 pca_data <- coral_data %>%
-  select(coral_id, all_of(pca_vars)) %>%
+  dplyr::select(coral_id, all_of(pca_vars)) %>%
   column_to_rownames("coral_id")
 
 # Run PCA
@@ -197,7 +215,7 @@ cat("  - PC2 explains", round(variance_explained[2], 1), "% of variance\n\n")
 # Extract scores
 pca_scores <- as.data.frame(pca_result$x) %>%
   rownames_to_column("coral_id") %>%
-  left_join(coral_data %>% select(coral_id, treatment, reef_id), by = "coral_id")
+  left_join(coral_data %>% dplyr::select(coral_id, treatment, reef_id), by = "coral_id")
 
 # Extract loadings
 pca_loadings <- as.data.frame(pca_result$rotation) %>%
@@ -258,7 +276,7 @@ cat("Creating Figure S1...\n")
 
 # Prepare data for faceting
 metrics_long <- coral_data %>%
-  select(coral_id, treatment, all_of(metrics)) %>%
+  dplyr::select(coral_id, treatment, all_of(metrics)) %>%
   pivot_longer(cols = all_of(metrics),
                names_to = "metric_code",
                values_to = "value") %>%

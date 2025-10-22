@@ -68,8 +68,11 @@ metadata <- read_csv(
   here("data/MRB Amount/coral_id_position_treatment.csv"),
   show_col_types = FALSE
 ) %>%
-  select(coral_id, treatment, position, reef_id) %>%
-  mutate(treatment = factor(treatment, levels = c("1", "3", "6")))
+  mutate(
+    reef_id = str_extract(position, "^[0-9]-[0-9]+"),  # Extract reef ID from position
+    treatment = factor(treatment, levels = c("1", "3", "6"))
+  ) %>%
+  dplyr::select(coral_id, treatment, position, reef_id)
 
 cat("✓ Data loaded:", nrow(cafi_raw), "CAFI records from",
     n_distinct(cafi_raw$coral_id), "coral colonies\n\n")
@@ -95,7 +98,7 @@ community_metrics <- cafi_data %>%
 
 # Create community matrix for rarefaction
 comm_matrix <- cafi_data %>%
-  select(coral_id, species, count) %>%
+  dplyr::select(coral_id, species, count) %>%
   pivot_wider(names_from = species, values_from = count,
               values_fill = 0, id_cols = coral_id) %>%
   column_to_rownames("coral_id") %>%

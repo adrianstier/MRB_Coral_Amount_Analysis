@@ -130,8 +130,8 @@ cat("\nCompleted:", format(end_time, "%Y-%m-%d %H:%M:%S"), "\n")
 cat("Elapsed time:", round(elapsed, 2), "minutes\n\n")
 
 # Summary of results
-success_count <- sum(sapply(results, function(x) x$status == "SUCCESS"))
-error_count <- sum(sapply(results, function(x) x$status == "ERROR"))
+success_count <- sum(sapply(results, function(x) x$status == "SUCCESS"), na.rm = TRUE)
+error_count <- sum(sapply(results, function(x) x$status == "ERROR"), na.rm = TRUE)
 
 cat("Scripts run:", length(scripts), "\n")
 cat("  - Successful:", success_count, "\n")
