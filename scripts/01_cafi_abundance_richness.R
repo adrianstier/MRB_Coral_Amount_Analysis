@@ -21,6 +21,9 @@ suppressPackageStartupMessages({
   library(emmeans)     # pairwise contrasts
   library(vegan)       # rarefy
   library(patchwork)   # combine plots
+  library(cowplot)     # plot_grid for stacked panels
+  library(purrr)       # map functions
+  library(forcats)     # fct_reorder
 })
 
 # Setup directories ------------------------------------------------------------
@@ -231,82 +234,363 @@ cat("✓ Analyzed", nrow(species_summary), "species (≥10 individuals)\n\n")
 
 # 6. FIGURE 1: COMMUNITY METRICS ===============================================
 
-cat("Creating Figure 1...\n")
+cat("Creating Figure 1 (three-panel stacked)...\n")
 
-# Panel A: Total Abundance
-p1a <- ggplot(community_metrics, aes(x = treatment, y = total_abundance,
-                                      fill = treatment)) +
-  geom_boxplot(alpha = 0.7, outlier.shape = NA) +
-  geom_jitter(width = 0.2, alpha = 0.5, size = 2) +
-  scale_fill_manual(values = cols_trt, guide = "none") +
-  scale_y_continuous(expand = expansion(mult = c(0.05, 0.1))) +
-  labs(x = "Coral colonies per patch", y = "Total CAFI abundance",
-       title = "A) Total Abundance") +
-  theme_pub()
+# Prepare community abundance data for Figure 1 Panel A
+# Get single-coral reef totals for bootstrap
+species_matrix <- cafi_data %>%
+  pivot_wider(
+    names_from = species,
+    values_from = count,
+    values_fill = 0,
+    id_cols = coral_id
+  ) %>%
+  left_join(metadata %>% dplyr::select(coral_id, reef_id, treatment), by = "coral_id") %>%
+  rename(reef = reef_id) %>%
+  dplyr::select(reef, treatment, everything(), -coral_id)
 
-# Panel B: Observed Richness
-p1b <- ggplot(community_metrics, aes(x = treatment, y = observed_richness,
-                                      fill = treatment)) +
-  geom_boxplot(alpha = 0.7, outlier.shape = NA) +
-  geom_jitter(width = 0.2, alpha = 0.5, size = 2) +
-  scale_fill_manual(values = cols_trt, guide = "none") +
-  scale_y_continuous(expand = expansion(mult = c(0.05, 0.1))) +
-  labs(x = "Coral colonies per patch", y = "Species richness",
-       title = "B) Observed Richness") +
-  theme_pub()
+x1 <- species_matrix %>%
+  filter(treatment == 1) %>%
+  transmute(total = rowSums(across(-c(reef, treatment)))) %>%
+  pull(total)
 
-# Panel C: Rarefied Richness
-p1c <- ggplot(community_metrics, aes(x = treatment, y = rarefied_richness,
-                                      fill = treatment)) +
-  geom_boxplot(alpha = 0.7, outlier.shape = NA) +
-  geom_jitter(width = 0.2, alpha = 0.5, size = 2) +
-  scale_fill_manual(values = cols_trt, guide = "none") +
-  scale_y_continuous(expand = expansion(mult = c(0.05, 0.1))) +
-  labs(x = "Coral colonies per patch",
-       y = paste0("Rarefied richness (n=", min_abundance, ")"),
-       title = "C) Rarefied Richness") +
-  theme_pub()
+# Bootstrap expectations for treatments 3 and 6
+set.seed(42)
+B <- 10000
 
-# Combine panels
-fig1 <- p1a + p1b + p1c + plot_layout(nrow = 1)
+np_comm_boot <- tibble(
+  treatment = c(3, 6),
+  median_np = purrr::map_dbl(c(3, 6), ~ median(replicate(B, sum(sample(x1, .x, replace = TRUE))))),
+  lower_np  = purrr::map_dbl(c(3, 6), ~ quantile(replicate(B, sum(sample(x1, .x, replace = TRUE))), 0.025)),
+  upper_np  = purrr::map_dbl(c(3, 6), ~ quantile(replicate(B, sum(sample(x1, .x, replace = TRUE))), 0.975))
+)
+
+# Calculate observed totals with 95% CI
+species_abundance_treatment <- cafi_data %>%
+  group_by(treatment, species) %>%
+  summarise(
+    mean_abundance = mean(count, na.rm = TRUE),
+    se = sd(count, na.rm = TRUE) / sqrt(n()),
+    .groups = "drop"
+  )
+
+obs_comm <- species_abundance_treatment %>%
+  group_by(treatment) %>%
+  summarise(
+    total_abundance = sum(mean_abundance),
+    se_sum = sqrt(sum(se^2)),
+    .groups = "drop"
+  ) %>%
+  filter(treatment %in% c("1", "3", "6")) %>%
+  mutate(
+    lower = total_abundance - 1.96 * se_sum,
+    upper = total_abundance + 1.96 * se_sum
+  )
+
+# Combine observed + bootstrap
+community_abundance <- obs_comm %>%
+  mutate(treatment = as.integer(as.character(treatment))) %>%
+  left_join(
+    np_comm_boot %>% mutate(treatment = as.integer(treatment)),
+    by = "treatment"
+  ) %>%
+  transmute(
+    treatment,
+    treatment_num = treatment,
+    total_abundance,
+    lower_ci = lower,
+    upper_ci = upper,
+    expected_total = median_np,
+    expected_lower = lower_np,
+    expected_upper = upper_np
+  )
+
+# Prepare richness data
+richness_summary <- community_metrics %>%
+  mutate(treatment = as.integer(as.character(treatment))) %>%
+  group_by(treatment) %>%
+  summarise(
+    mean_richness = mean(observed_richness, na.rm = TRUE),
+    sd_richness = sd(observed_richness, na.rm = TRUE),
+    n = n(),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    treatment_num = treatment,
+    lower_ci = mean_richness - 1.96 * (sd_richness / sqrt(n)),
+    upper_ci = mean_richness + 1.96 * (sd_richness / sqrt(n))
+  )
+
+# Prepare rarefied richness data
+rarefied_summary <- community_metrics %>%
+  mutate(treatment = as.integer(as.character(treatment))) %>%
+  group_by(treatment) %>%
+  summarise(
+    mean_rarefied = mean(rarefied_richness, na.rm = TRUE),
+    sd_rarefied = sd(rarefied_richness, na.rm = TRUE),
+    n = n(),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    treatment_num = treatment,
+    lower_ci = mean_rarefied - 1.96 * (sd_rarefied / sqrt(n)),
+    upper_ci = mean_rarefied + 1.96 * (sd_rarefied / sqrt(n))
+  )
+
+# Common x-axis + theme
+x_breaks <- sort(unique(c(
+  community_abundance$treatment_num,
+  richness_summary$treatment_num,
+  rarefied_summary$treatment_num
+)))
+
+x_axis_common <- list(
+  scale_x_continuous(breaks = x_breaks, labels = as.character(x_breaks))
+)
+
+theme_common <- theme_bw(base_size = 16) +
+  theme(
+    panel.grid.major = element_line(color = "grey85", linewidth = 0.2),
+    panel.grid.minor = element_blank(),
+    axis.title.y = element_text(size = 18),
+    axis.title.x = element_text(size = 18),
+    axis.text = element_text(size = 16)
+  )
+
+pt_sz <- 4.6
+
+# Panel A: Community abundance
+p_comm <- ggplot(community_abundance, aes(x = treatment_num)) +
+  geom_errorbar(aes(ymin = lower_ci, ymax = upper_ci), width = 0.1, color = "steelblue") +
+  geom_point(aes(y = total_abundance), size = pt_sz, shape = 21, fill = "steelblue", color = "black") +
+  geom_line(aes(y = total_abundance, group = 1), color = "steelblue", linewidth = 1) +
+  geom_ribbon(aes(ymin = expected_lower, ymax = expected_upper), fill = "tomato", alpha = 0.22) +
+  geom_line(aes(y = expected_total, group = 1), color = "tomato", linetype = "dashed", linewidth = 1) +
+  labs(y = "Total abundance") +
+  x_axis_common + theme_common +
+  coord_cartesian(ylim = c(0, NA)) +
+  theme(axis.title.x = element_blank())
+
+# Panel B: Species richness
+p_rich <- ggplot(richness_summary, aes(x = treatment_num, y = mean_richness)) +
+  geom_errorbar(aes(ymin = lower_ci, ymax = upper_ci), width = 0.1, color = "steelblue") +
+  geom_line(color = "steelblue", linewidth = 1) +
+  geom_point(shape = 21, fill = "steelblue", color = "black", size = pt_sz) +
+  labs(y = "Species richness") +
+  x_axis_common + theme_common +
+  coord_cartesian(ylim = c(0, NA)) +
+  theme(axis.title.x = element_blank())
+
+# Panel C: Rarefied richness
+p_rare <- ggplot(rarefied_summary, aes(x = treatment_num, y = mean_rarefied)) +
+  geom_errorbar(aes(ymin = lower_ci, ymax = upper_ci), width = 0.1, color = "steelblue") +
+  geom_line(color = "steelblue", linewidth = 1) +
+  geom_point(shape = 21, fill = "steelblue", color = "black", size = pt_sz) +
+  labs(y = "Rarefied richness", x = "Number of corals") +
+  x_axis_common + theme_common +
+  coord_cartesian(ylim = c(0, NA))
+
+# Stack panels with cowplot
+threepanel <- cowplot::plot_grid(
+  p_comm, p_rich, p_rare,
+  ncol = 1, align = "v", rel_heights = c(1, 1, 1),
+  labels = c("a", "b", "c"),
+  label_size = 16, label_fontface = "bold",
+  label_x = 0.98, label_y = 0.98, hjust = 1, vjust = 1
+)
 
 # Save Figure 1
-ggsave(file.path(FIG_DIR, "Figure1.pdf"), fig1,
-       width = 10, height = 4, units = "in")
-ggsave(file.path(FIG_DIR, "Figure1.png"), fig1,
-       width = 10, height = 4, units = "in", dpi = 300)
+ggsave(file.path(FIG_DIR, "Figure1.pdf"), threepanel,
+       width = 6, height = 10, device = cairo_pdf, bg = "white")
+ggsave(file.path(FIG_DIR, "Figure1.png"), threepanel,
+       width = 6, height = 10, dpi = 600, bg = "white")
 
 cat("✓ Figure 1 saved\n\n")
 
 # 7. FIGURE 2: SPECIES-SPECIFIC RESPONSES ======================================
 
-cat("Creating Figure 2...\n")
+cat("Creating Figure 2 (12-panel species grid)...\n")
 
-# Select top 30 species by total abundance for visualization
-top30_species <- species_summary %>%
-  slice_max(order_by = total_abundance, n = 30)
+# Identify top 30 species by total abundance
+comm_long <- cafi_data %>%
+  group_by(species) %>%
+  summarise(total_count = sum(count, na.rm = TRUE), .groups = "drop")
 
-fig2 <- ggplot(top30_species, aes(x = expected_6, y = observed_6)) +
-  geom_abline(intercept = 0, slope = 1, linetype = "dashed",
-              color = "gray40", linewidth = 0.8) +
-  geom_point(aes(size = total_abundance, color = deviation_pct), alpha = 0.7) +
-  scale_color_gradient2(low = "#d73027", mid = "gray80", high = "#4575b4",
-                       midpoint = 0, name = "Deviation from\nexpected (%)") +
-  scale_size_continuous(name = "Total\nabundance", range = c(2, 10)) +
-  scale_x_continuous(trans = "log10", expand = expansion(mult = 0.05)) +
-  scale_y_continuous(trans = "log10", expand = expansion(mult = 0.05)) +
-  labs(x = "Expected abundance (Field of Dreams)",
-       y = "Observed abundance (6-coral patches)",
-       title = "Species-specific responses to coral density") +
-  annotation_logticks() +
-  theme_pub() +
-  theme(legend.position = "right")
+top30_species <- comm_long %>%
+  arrange(desc(total_count)) %>%
+  slice_head(n = 30) %>%
+  pull(species)
+
+# Observed means and 95% CIs by treatment
+obs_summary_all <- cafi_data %>%
+  filter(species %in% top30_species) %>%
+  group_by(species, treatment) %>%
+  summarise(
+    observed_mean = mean(count, na.rm = TRUE),
+    observed_sd = sd(count, na.rm = TRUE),
+    n = n(),
+    lower_obs = observed_mean - 1.96 * (observed_sd / sqrt(n)),
+    upper_obs = observed_mean + 1.96 * (observed_sd / sqrt(n)),
+    .groups = "drop"
+  )
+
+# Bootstrap expected from treatment 1
+B <- 10000
+set.seed(1234)
+
+resamp_sum <- function(k, sim_data, B) {
+  replicate(B, sum(sample(sim_data, size = k, replace = TRUE)))
+}
+
+boot_results_all <- cafi_data %>%
+  filter(species %in% top30_species, treatment == "1") %>%
+  group_by(species) %>%
+  summarise(
+    boot_3 = list(resamp_sum(3, count, B)),
+    boot_6 = list(resamp_sum(6, count, B)),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    expected_median_3 = purrr::map_dbl(boot_3, median),
+    expected_lower_3 = purrr::map_dbl(boot_3, ~ quantile(.x, 0.025)),
+    expected_upper_3 = purrr::map_dbl(boot_3, ~ quantile(.x, 0.975)),
+    expected_median_6 = purrr::map_dbl(boot_6, median),
+    expected_lower_6 = purrr::map_dbl(boot_6, ~ quantile(.x, 0.025)),
+    expected_upper_6 = purrr::map_dbl(boot_6, ~ quantile(.x, 0.975))
+  ) %>%
+  dplyr::select(-boot_3, -boot_6)
+
+# Merge observed and expected
+combined_results <- obs_summary_all %>%
+  left_join(boot_results_all, by = "species") %>%
+  mutate(
+    treatment_num = as.integer(as.character(treatment)),
+    expected_median = dplyr::if_else(treatment_num == 3, expected_median_3, expected_median_6),
+    expected_lower = dplyr::if_else(treatment_num == 3, expected_lower_3, expected_lower_6),
+    expected_upper = dplyr::if_else(treatment_num == 3, expected_upper_3, expected_upper_6),
+    direction = dplyr::case_when(
+      upper_obs < expected_lower ~ "Below Expected",
+      lower_obs > expected_upper ~ "Above Expected",
+      TRUE ~ "Proportional"
+    ),
+    diff = observed_mean - expected_median,
+    sig = direction != "Proportional"
+  )
+
+# Include treatment 1 for observed lines
+obs_summary_all_extended <- cafi_data %>%
+  filter(species %in% top30_species) %>%
+  group_by(species, treatment) %>%
+  summarise(
+    observed_mean = mean(count, na.rm = TRUE),
+    observed_sd = sd(count, na.rm = TRUE),
+    n = n(),
+    .groups = "drop"
+  ) %>%
+  mutate(treatment_num = as.integer(as.character(treatment)))
+
+# Combine for plotting
+plot_data <- combined_results %>%
+  bind_rows(
+    obs_summary_all_extended %>%
+      filter(treatment_num == 1) %>%
+      mutate(
+        expected_median = NA_real_,
+        expected_lower = NA_real_,
+        expected_upper = NA_real_,
+        direction = "Observed only",
+        diff = NA_real_,
+        sig = FALSE
+      )
+  ) %>%
+  arrange(species, treatment_num)
+
+# Build list of species-specific plots
+species_plot_list <- plot_data %>%
+  mutate(species = forcats::fct_reorder(species, dplyr::desc(abs(diff)), .na_rm = TRUE)) %>%
+  group_split(species) %>%
+  purrr::map(~ {
+    df <- .
+    expected_df <- df %>%
+      filter(treatment_num %in% c(3, 6)) %>%
+      dplyr::select(treatment_num, expected_median, expected_lower, expected_upper)
+
+    ymax <- max(
+      df$observed_mean + 1.96 * df$observed_sd / sqrt(df$n),
+      expected_df$expected_upper,
+      na.rm = TRUE
+    ) * 1.1
+
+    ggplot(df, aes(x = treatment_num)) +
+      geom_errorbar(
+        aes(
+          ymin = observed_mean - 1.96 * observed_sd / sqrt(n),
+          ymax = observed_mean + 1.96 * observed_sd / sqrt(n)
+        ),
+        width = 0.1, color = "steelblue"
+      ) +
+      geom_line(aes(y = observed_mean, group = 1),
+                color = "steelblue", linewidth = 0.8) +
+      geom_point(aes(y = observed_mean),
+                 shape = 21, fill = "steelblue", color = "black", size = 3) +
+      geom_ribbon(
+        data = expected_df,
+        aes(x = treatment_num, ymin = expected_lower, ymax = expected_upper),
+        inherit.aes = FALSE,
+        fill = "tomato", alpha = 0.3
+      ) +
+      geom_line(
+        data = expected_df,
+        aes(x = treatment_num, y = expected_median, group = 1),
+        inherit.aes = FALSE,
+        color = "tomato", linetype = "dashed", linewidth = 0.8
+      ) +
+      scale_x_continuous(breaks = c(1, 3, 6)) +
+      labs(
+        title = paste0("Species: ", unique(df$species)),
+        x = "Treatment (Number of Corals)",
+        y = "Abundance"
+      ) +
+      theme_minimal(base_size = 14) +
+      theme(plot.title = element_text(face = "bold")) +
+      coord_cartesian(ylim = c(0, ymax))
+  })
+
+# Get taxonomic info for top species
+MRBcafi_df <- cafi_raw %>%
+  left_join(metadata, by = "coral_id")
+
+top_species_by_taxa <- MRBcafi_df %>%
+  filter(species %in% top30_species) %>%
+  group_by(species, class) %>%
+  summarise(total_abund = sum(count, na.rm = TRUE), .groups = "drop") %>%
+  group_by(class) %>%
+  slice_max(total_abund, n = 4) %>%
+  ungroup()
+
+# Get species for Figure 2 (top 4 from fishes, crustaceans, molluscs)
+fig2_species <- top_species_by_taxa %>%
+  filter(class %in% c("Actinopterygii", "Malacostraca", "Gastropoda")) %>%
+  pull(species) %>%
+  unique()
+
+# Filter plot list to only Fig 2 species
+fig2_plots <- species_plot_list[sapply(species_plot_list, function(p) {
+  unique(p$data$species) %in% fig2_species
+})]
+
+# Arrange as 4x3 grid for publication
+if(length(fig2_plots) >= 12) {
+  figure2 <- wrap_plots(fig2_plots[1:12], ncol = 3)
+} else {
+  figure2 <- wrap_plots(fig2_plots, ncol = 3)
+}
 
 # Save Figure 2
-ggsave(file.path(FIG_DIR, "Figure2.pdf"), fig2,
-       width = 8, height = 6, units = "in")
-ggsave(file.path(FIG_DIR, "Figure2.png"), fig2,
-       width = 8, height = 6, units = "in", dpi = 300)
+ggsave(file.path(FIG_DIR, "Figure2.pdf"), figure2,
+       width = 10, height = 13, device = cairo_pdf, bg = "white")
+ggsave(file.path(FIG_DIR, "Figure2.png"), figure2,
+       width = 10, height = 13, dpi = 600, bg = "white")
 
 cat("✓ Figure 2 saved\n\n")
 

@@ -195,32 +195,39 @@ cat("✓ Table S1 saved\n\n")
 cat("Running PCA on coral performance metrics...\n")
 
 # Create matrix for PCA (scale and center)
+# Rename size_corrected_growth to growth_vol_b to match CAFI_2025 naming
 pca_vars <- c("protein_mg_cm2", "carb_mg_cm2", "zoox_cells_cm2",
               "afdw_mg_cm2", "size_corrected_growth")
 
+coral_data <- coral_data %>%
+  mutate(growth_vol_b = size_corrected_growth)
+
 pca_data <- coral_data %>%
-  dplyr::select(coral_id, all_of(pca_vars)) %>%
-  column_to_rownames("coral_id")
+  dplyr::select(coral_id, protein_mg_cm2, carb_mg_cm2, zoox_cells_cm2,
+                afdw_mg_cm2, growth_vol_b) %>%
+  tibble::column_to_rownames("coral_id")
 
 # Run PCA
 pca_result <- prcomp(pca_data, scale. = TRUE, center = TRUE)
 
+# Flip PC1 to align with growth (positive = better performance)
+flip_sign <- sign(cor(pca_result$x[, 1], pca_data$growth_vol_b, use = "pairwise.complete.obs"))
+pca_scores_fl <- pca_result$x
+pca_loadings_fl <- pca_result$rotation
+pca_scores_fl[,1] <- pca_scores_fl[,1] * flip_sign
+pca_loadings_fl[,1] <- pca_loadings_fl[,1] * flip_sign
+
 # Variance explained
-variance_explained <- summary(pca_result)$importance[2, ] * 100
+var_exp <- pca_result$sdev^2 / sum(pca_result$sdev^2)
 
 cat("✓ PCA complete\n")
-cat("  - PC1 explains", round(variance_explained[1], 1), "% of variance\n")
-cat("  - PC2 explains", round(variance_explained[2], 1), "% of variance\n\n")
+cat("  - PC1 explains", round(var_exp[1] * 100, 1), "% of variance\n")
+cat("  - PC2 explains", round(var_exp[2] * 100, 1), "% of variance\n\n")
 
 # Extract scores
-pca_scores <- as.data.frame(pca_result$x) %>%
-  rownames_to_column("coral_id") %>%
+pca_scores <- as.data.frame(pca_scores_fl) %>%
+  tibble::rownames_to_column("coral_id") %>%
   left_join(coral_data %>% dplyr::select(coral_id, treatment, reef_id), by = "coral_id")
-
-# Extract loadings
-pca_loadings <- as.data.frame(pca_result$rotation) %>%
-  rownames_to_column("variable") %>%
-  mutate(variable_label = metric_labels)
 
 # Test treatment effect on PC1
 mod_pc1 <- lmer(PC1 ~ treatment + (1|reef_id), data = pca_scores)
@@ -230,76 +237,120 @@ cat("Treatment effect on PC1:\n")
 cat("  χ² =", round(anova_pc1$`F value`[2] * anova_pc1$NumDF[2], 2),
     ", p =", round(anova_pc1$`Pr(>F)`[2], 3), "\n\n")
 
-# 4. FIGURE 4: CORAL PERFORMANCE PCA ===========================================
+# 4. FIGURE 4: PC1 LOADINGS + SCORES (PAIRED PLOT) =============================
+# VERBATIM CODE FROM CAFI_2025/scripts/MRB/6a.Coral.R lines 707-788
 
 cat("Creating Figure 4...\n")
 
-# Panel A: PC1 scores by treatment
-p4a <- ggplot(pca_scores, aes(x = treatment, y = PC1, fill = treatment)) +
-  geom_boxplot(alpha = 0.7, outlier.shape = NA) +
-  geom_jitter(width = 0.2, alpha = 0.5, size = 2) +
+# Define publication labels
+pretty_labs <- c(
+  protein_mg_cm2  = "Protein~(mg~cm^{-2})",
+  carb_mg_cm2     = "Carbohydrate~(mg~cm^{-2})",
+  zoox_cells_cm2  = "Zooxanthellae~(cells~cm^{-2})",
+  afdw_mg_cm2     = "Tissue~biomass~(AFDW~mg~cm^{-2})",
+  growth_vol_b    = "Growth"
+)
+
+# Panel A: PC1 loadings (lollipop plot)
+load_pc1 <- pca_loadings_fl %>%
+  as.data.frame() %>%
+  tibble::rownames_to_column("metric") %>%
+  dplyr::select(metric, loading = PC1) %>%
+  mutate(metric_lab = dplyr::recode(metric, !!!pretty_labs),
+         metric_lab = factor(metric_lab, levels = metric_lab[order(loading)]))
+
+p_load_pc1 <- ggplot(load_pc1, aes(x = loading, y = metric_lab)) +
+  geom_segment(aes(x = 0, xend = loading, y = metric_lab, yend = metric_lab),
+               linewidth = 0.7, colour = "grey55") +
+  geom_point(size = 3, colour = "black") +
+  scale_y_discrete(labels = scales::label_parse()) +
+  labs(x = "Loading on coral condition (PC1)", y = NULL) +
+  theme_pub() +
+  theme(
+    axis.text.y  = element_text(size = 14),
+    axis.text.x  = element_text(size = 13),
+    axis.title.x = element_text(size = 16, face = "bold")
+  )
+
+# Panel B: PC1 scores by treatment
+pc1_score_lab <- paste0("PC1 score (", scales::percent(var_exp[1], accuracy = 0.1), ")")
+
+pc1_df <- pca_scores %>%
+  dplyr::select(treatment, PC1) %>%
+  mutate(treatment = forcats::fct_drop(factor(treatment), only = c("1","3","6"))) %>%
+  arrange(treatment)
+
+p_pc1_trt <- ggplot(pc1_df, aes(x = treatment, y = PC1, fill = treatment)) +
+  geom_violin(trim = FALSE, alpha = 0.6, colour = NA) +
+  geom_boxplot(width = 0.22, fill = "white", outlier.shape = NA, linewidth = 0.6) +
+  geom_jitter(width = 0.14, size = 2, alpha = 0.65, colour = "grey30") +
+  stat_summary(fun = mean, geom = "point", shape = 23, size = 4,
+               aes(fill = treatment), colour = "black") +
   scale_fill_manual(values = cols_trt, guide = "none") +
-  labs(x = "Coral colonies per patch",
-       y = paste0("PC1 (", round(variance_explained[1], 1), "% variance)"),
-       title = "A) Coral Performance") +
-  theme_pub()
+  scale_x_discrete(drop = FALSE) +
+  labs(x = "Number of corals", y = pc1_score_lab) +
+  theme_pub() +
+  theme(
+    axis.text.x  = element_text(size = 13),
+    axis.text.y  = element_text(size = 13),
+    axis.title.x = element_text(size = 16, face = "bold"),
+    axis.title.y = element_text(size = 16, face = "bold")
+  )
 
-# Panel B: Loadings plot
-p4b <- ggplot(pca_loadings, aes(x = PC1, y = PC2)) +
-  geom_segment(aes(xend = 0, yend = 0),
-               arrow = arrow(length = unit(0.3, "cm"), type = "closed"),
-               linewidth = 1, color = "gray30") +
-  geom_text_repel(aes(label = variable_label),
-                  size = 3.5, fontface = "bold", box.padding = 0.5) +
-  geom_hline(yintercept = 0, linetype = "dashed", color = "gray60") +
-  geom_vline(xintercept = 0, linetype = "dashed", color = "gray60") +
-  labs(x = paste0("PC1 (", round(variance_explained[1], 1), "%)"),
-       y = paste0("PC2 (", round(variance_explained[2], 1), "%)"),
-       title = "B) Variable Loadings") +
-  coord_fixed() +
-  theme_pub()
-
-# Combine panels
-fig4 <- p4a + p4b + plot_layout(nrow = 1, widths = c(1, 1.2))
+# Combine panels A and B
+paired_pc1 <- p_load_pc1 + p_pc1_trt +
+  patchwork::plot_layout(widths = c(0.42, 0.58)) +
+  patchwork::plot_annotation(tag_levels = "A")
 
 # Save Figure 4
-ggsave(file.path(FIG_DIR, "Figure4.pdf"), fig4,
-       width = 10, height = 4.5, units = "in")
-ggsave(file.path(FIG_DIR, "Figure4.png"), fig4,
-       width = 10, height = 4.5, units = "in", dpi = 300)
+ggsave(file.path(FIG_DIR, "Figure4.png"), paired_pc1,
+       width = 8, height = 5, dpi = 600, bg = "white")
+ggsave(file.path(FIG_DIR, "Figure4.pdf"), paired_pc1,
+       width = 8, height = 5, device = cairo_pdf, bg = "white")
 
 cat("✓ Figure 4 saved\n\n")
 
 # 5. FIGURE S1: INDIVIDUAL METRICS =============================================
+# VERBATIM CODE FROM CAFI_2025/scripts/MRB/6a.Coral.R lines 997-1047
 
 cat("Creating Figure S1...\n")
 
-# Prepare data for faceting
-metrics_long <- coral_data %>%
-  dplyr::select(coral_id, treatment, all_of(metrics)) %>%
-  pivot_longer(cols = all_of(metrics),
-               names_to = "metric_code",
-               values_to = "value") %>%
-  left_join(
-    tibble(metric_code = metrics, metric_label = metric_labels),
-    by = "metric_code"
-  ) %>%
-  mutate(metric_label = factor(metric_label, levels = metric_labels))
+# Define publication-ready facet labels
+pretty_facet <- c(
+  protein_mg_cm2  = "Protein (mg cm⁻²)",
+  carb_mg_cm2     = "Carbohydrate (mg cm⁻²)",
+  zoox_cells_cm2  = "Zooxanthellae (cells cm⁻²)",
+  afdw_mg_cm2     = "Tissue biomass (AFDW mg cm⁻²)",
+  growth_vol_b    = "Growth"
+)
 
-figs1 <- ggplot(metrics_long, aes(x = treatment, y = value, fill = treatment)) +
-  geom_boxplot(alpha = 0.7, outlier.shape = NA) +
-  geom_jitter(width = 0.15, alpha = 0.4, size = 1) +
+# Desired facet order
+physio_vars <- c("protein_mg_cm2", "carb_mg_cm2", "zoox_cells_cm2", "afdw_mg_cm2")
+facet_levels <- pretty_facet[c(physio_vars, "growth_vol_b")]
+
+# Prepare long-form data
+univar_df <- coral_data %>%
+  dplyr::select(coral_id, reef_id, treatment, all_of(physio_vars), growth_vol_b) %>%
+  tidyr::pivot_longer(cols = -c(coral_id, reef_id, treatment),
+                      names_to = "metric", values_to = "value") %>%
+  tidyr::drop_na() %>%
+  mutate(metric_label = factor(pretty_facet[metric], levels = facet_levels))
+
+# Create violin plot
+p_univar_violin <- ggplot(univar_df, aes(x = treatment, y = value, fill = treatment)) +
+  geom_violin(trim = FALSE, alpha = 0.6, colour = NA) +
+  geom_boxplot(width = 0.2, fill = "white", outlier.shape = NA, linewidth = 0.5) +
+  geom_jitter(width = 0.15, size = 1.5, alpha = 0.7, colour = "gray30") +
+  facet_wrap(~ metric_label, scales = "free_y") +
   scale_fill_manual(values = cols_trt, guide = "none") +
-  facet_wrap(~ metric_label, scales = "free_y", ncol = 3) +
-  labs(x = "Coral colonies per patch", y = "Value") +
-  theme_pub() +
-  theme(strip.text = element_text(size = 9))
+  labs(x = "Number of corals", y = "Performance metric") +
+  theme_pub(base_size = 13)
 
 # Save Figure S1
-ggsave(file.path(SUP_DIR, "FigureS1.pdf"), figs1,
-       width = 10, height = 6, units = "in")
-ggsave(file.path(SUP_DIR, "FigureS1.png"), figs1,
-       width = 10, height = 6, units = "in", dpi = 300)
+ggsave(file.path(SUP_DIR, "FigureS1.png"), p_univar_violin,
+       width = 10, height = 8, dpi = 600, bg = "white")
+ggsave(file.path(SUP_DIR, "FigureS1.pdf"), p_univar_violin,
+       width = 10, height = 8, device = cairo_pdf, bg = "white")
 
 cat("✓ Figure S1 saved\n\n")
 
@@ -310,7 +361,10 @@ write_csv(pca_scores,
           file.path(TAB_DIR, "coral_performance_pca_scores.csv"))
 
 # PCA loadings
-write_csv(pca_loadings,
+pca_loadings_export <- as.data.frame(pca_loadings_fl) %>%
+  tibble::rownames_to_column("variable")
+
+write_csv(pca_loadings_export,
           file.path(TAB_DIR, "coral_performance_pca_loadings.csv"))
 
 cat("=======================================================================\n")

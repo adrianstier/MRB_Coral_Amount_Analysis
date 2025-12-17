@@ -18,8 +18,7 @@ suppressPackageStartupMessages({
   library(tidyverse)
   library(here)
   library(vegan)       # NMDS, PERMANOVA
-  library(ggrepel)     # text labels
-  library(patchwork)
+  library(patchwork)   # multi-panel layouts
 })
 
 # Setup directories ------------------------------------------------------------
@@ -174,65 +173,69 @@ cat("  F =", round(permdisp_test$tab$F[1], 3),
     ", p =", round(permdisp_test$tab$`Pr(>F)`[1], 3), "\n\n")
 
 # 5. FIGURE 3: NMDS ORDINATION =================================================
+# PUBLICATION VERSION: Two-panel layout (NMDS + species bar chart)
+# Exact code from CAFI_2025/scripts/MRB/4d.diversity.R lines 451-517
 
 cat("Creating Figure 3...\n")
 
-# Calculate 95% confidence ellipses for each treatment
-ellipse_data <- nmds_scores %>%
-  group_by(treatment) %>%
-  do({
-    if (nrow(.) > 2) {  # Need at least 3 points for ellipse
-      el <- vegan:::veganCovEllipse(
-        cov.wt(.[, c("NMDS1", "NMDS2")],
-               wt = rep(1, nrow(.)))$cov,
-        center = c(mean(.$NMDS1), mean(.$NMDS2)),
-        scale = 2  # ~95% CI
-      )
-      data.frame(el, treatment = unique(.$treatment))
-    } else {
-      data.frame(NMDS1 = numeric(0), NMDS2 = numeric(0),
-                 treatment = character(0))
-    }
-  }) %>%
-  ungroup()
+# Panel A: NMDS for Gower distance with treatment ellipses
+fig3a <- ggplot(nmds_scores, aes(x = NMDS1, y = NMDS2, color = treatment, fill = treatment)) +
+  stat_ellipse(geom = "polygon", alpha = 0.2, level = 0.95) +
+  geom_point(size = 3, alpha = 0.8) +
+  scale_color_manual(values = cols_trt, name = "# Corals") +
+  scale_fill_manual(values = cols_trt, name = "# Corals") +
+  labs(tag = "a", title = paste0("Stress = ", round(nmds_result$stress, 3))) +
+  theme_pub(base_size = 11) +
+  theme(
+    panel.border = element_rect(colour = "black", linewidth = 0.6, fill = NA),
+    plot.tag = element_text(face = "bold", size = 14),
+    legend.position = "top"
+  )
 
-fig3 <- ggplot(nmds_scores, aes(x = NMDS1, y = NMDS2)) +
-  # 95% confidence ellipses
-  geom_polygon(data = ellipse_data,
-               aes(fill = treatment, color = treatment),
-               alpha = 0.2, linewidth = 1, show.legend = FALSE) +
-  # Individual points
-  geom_point(aes(fill = treatment, shape = treatment),
-             size = 3, alpha = 0.7) +
-  # Centroids
-  geom_point(data = nmds_centroids, aes(fill = treatment),
-             size = 6, shape = 23, color = "black", stroke = 1.5) +
-  # Treatment labels
-  geom_text_repel(data = nmds_centroids,
-                  aes(label = paste(treatment, "coral")),
-                  size = 4, fontface = "bold",
-                  box.padding = 1, point.padding = 0.5) +
-  scale_fill_manual(values = cols_trt, name = "Coral colonies\nper patch") +
-  scale_color_manual(values = cols_trt, guide = "none") +
-  scale_shape_manual(values = c(21, 22, 24),
-                    name = "Coral colonies\nper patch") +
-  labs(x = "NMDS1", y = "NMDS2",
-       title = "Community composition divergence across coral density",
-       subtitle = paste0("Stress = ", round(nmds_result$stress, 3),
-                        " | PERMANOVA: F = ", round(permanova_result$F[1], 2),
-                        ", R² = ", round(permanova_result$R2[1], 3),
-                        ", p = ", format.pval(permanova_result$`Pr(>F)`[1], digits = 3))) +
-  coord_fixed() +  # Equal aspect ratio
-  theme_pub() +
-  theme(legend.position = "right")
+# Panel B: Top 15 species density changes (requires species-level data)
+# Get top 15 species by total abundance
+top_15_species <- names(sort(colSums(comm_matrix_raw), decreasing = TRUE)[1:15])
 
-# Save Figure 3
-ggsave(file.path(FIG_DIR, "Figure3.pdf"), fig3,
-       width = 8, height = 6, units = "in")
-ggsave(file.path(FIG_DIR, "Figure3.png"), fig3,
-       width = 8, height = 6, units = "in", dpi = 300)
+# Calculate mean density by treatment for top species
+species_by_trt <- comm_matrix_raw[, top_15_species, drop = FALSE] %>%
+  as.data.frame() %>%
+  tibble::rownames_to_column("coral_id") %>%
+  left_join(sample_metadata %>% dplyr::select(coral_id, treatment), by = "coral_id") %>%
+  tidyr::pivot_longer(cols = -c(coral_id, treatment), names_to = "species", values_to = "abundance") %>%
+  group_by(species, treatment) %>%
+  summarise(mean_density = mean(abundance, na.rm = TRUE), .groups = "drop") %>%
+  tidyr::pivot_wider(names_from = treatment, values_from = mean_density, values_fill = 0) %>%
+  mutate(
+    change_6vs1 = `6` - `1`,
+    species_short = gsub("(.{1,25})(\\s|$)", "\\1", species)
+  ) %>%
+  arrange(change_6vs1)
 
-cat("✓ Figure 3 saved\n\n")
+fig3b <- ggplot(species_by_trt, aes(x = change_6vs1, y = reorder(species_short, change_6vs1))) +
+  geom_col(aes(fill = change_6vs1 > 0)) +
+  scale_fill_manual(values = c("TRUE" = "steelblue", "FALSE" = "coral"), guide = "none") +
+  labs(x = "Change in density (6 vs 1 coral)", y = NULL, tag = "b") +
+  theme_pub(base_size = 11) +
+  theme(
+    panel.border = element_rect(colour = "black", linewidth = 0.6, fill = NA),
+    plot.tag = element_text(face = "bold", size = 14),
+    axis.text.y = element_text(size = 8, face = "italic")
+  )
+
+# Combine and save Figure 3
+figure3 <- fig3a / fig3b
+ggsave(
+  file.path(FIG_DIR, "Figure3.png"),
+  figure3,
+  width = 8, height = 10, dpi = 600, bg = "white"
+)
+ggsave(
+  file.path(FIG_DIR, "Figure3.pdf"),
+  figure3,
+  width = 8, height = 10, device = cairo_pdf, bg = "white"
+)
+
+cat("✓ Figure 3 saved (publication version: 2-panel NMDS + species bar chart)\n\n")
 
 # 6. SAVE RESULTS ==============================================================
 

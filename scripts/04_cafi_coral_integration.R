@@ -296,7 +296,7 @@ top_species <- cor_results %>%
 # Prepare data for heatmap
 cor_matrix <- top_species %>%
   dplyr::select(species, protein, carbohydrate, zooxanthellae, tissue_biomass, growth) %>%
-  column_to_rownames("species") %>%
+  tibble::column_to_rownames("species") %>%
   as.matrix()
 
 # Create heatmap

@@ -1,6 +1,6 @@
-metric,term,Df,statistic,p.value,p.BH,sig,metric_pretty
-afdw_mg_cm2,treatment,2,4.396049236911267,0.11102225320312809,0.2775556330078202,,Tissue biomass (AFDW mg cm⁻²)
-carb_mg_cm2,treatment,2,10.047405678681745,0.006580116429550642,0.03290058214775321,**,Carbohydrate (mg cm⁻²)
-growth_vol_b,treatment,2,2.611585512280173,0.27095764654176413,0.3386970581772052,,Growth
-protein_mg_cm2,treatment,2,3.0366698632721865,0.21907636054850943,0.3386970581772052,,Protein (mg cm⁻²)
-zoox_cells_cm2,treatment,2,1.6968500036022898,0.42808864010200587,0.42808864010200587,,Zooxanthellae (cells cm⁻²)
+metric,metric_code,F_statistic,num_df,denom_df,p_value,sig
+Protein (mg/cm²),Protein (mg/cm²),NA,NA,NA,NA,
+Carbohydrate (mg/cm²),Carbohydrate (mg/cm²),NA,NA,NA,NA,
+Zooxanthellae (cells/cm²),Zooxanthellae (cells/cm²),NA,NA,NA,NA,
+Tissue biomass (mg/cm²),Tissue biomass (mg/cm²),NA,NA,NA,NA,
+Size-corrected growth (cm³),Size-corrected growth (cm³),NA,NA,NA,NA,
